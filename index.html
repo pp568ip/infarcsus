@@ -556,7 +556,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
   
 
-<script>window.__SL_INLINE = {"registry":{},"songs":[]};</script>
+<script>window.__SL_INLINE = {"registry":{},"songs":[{"id":"chronostasis","title_localized":{"en":"Chronostasis"},"artist":"\u9ed2\u7687\u5e1d","bpm":"196","audio_seconds":133.469,"audioPreview":79500,"audioPreviewEnd":100000,"online":true,"audio":"media/Chronostasis/audio.ogg","jacket":"media/Chronostasis/jacket.jpg","difficulties":[{"ratingClass":0,"rating":3,"chartDesigner":"Kurorak","chart_path":"media/Chronostasis/0.aff"},{"ratingClass":1,"rating":7,"chartDesigner":"Kurorak","chart_path":"media/Chronostasis/1.aff"},{"ratingClass":2,"rating":8,"ratingPlus":true,"chartDesigner":"Kurorak","chart_path":"media/Chronostasis/2.aff"}]},{"id":"grimheart","title_localized":{"en":"Grimheart"},"artist":"Puru","bpm":"170","audio_seconds":150.353,"audioPreview":103761,"audioPreviewEnd":127055,"online":true,"audio":"media/Grimheart/audio.ogg","jacket":"media/Grimheart/jacket.jpg","difficulties":[{"ratingClass":0,"rating":2,"chartDesigner":"Toaster","chart_path":"media/Grimheart/0.aff"},{"ratingClass":1,"rating":5,"chartDesigner":"Toaster","chart_path":"media/Grimheart/1.aff"},{"ratingClass":2,"rating":8,"ratingPlus":true,"chartDesigner":"Toaster","chart_path":"media/Grimheart/2.aff"}]},{"id":"sakurafubuki","title_localized":{"en":"Sakura Fubuki"},"artist":"Street","bpm":"175","audio_seconds":119.314,"audioPreview":25885,"audioPreviewEnd":48000,"online":true,"audio":"media/Sakura%20Fubuki/audio.ogg","jacket":"media/Sakura%20Fubuki/jacket.jpg","difficulties":[{"ratingClass":0,"rating":3,"chartDesigner":"\u00e9n","chart_path":"media/Sakura%20Fubuki/0.aff"},{"ratingClass":1,"rating":6,"chartDesigner":"\u00e9n","chart_path":"media/Sakura%20Fubuki/1.aff"},{"ratingClass":2,"rating":9,"chartDesigner":"\u00e9n","chart_path":"media/Sakura%20Fubuki/2.aff"}]},{"id":"worldexecuteme","title_localized":{"en":"world.execute(me);"},"artist":"Mili","bpm":"130","audio_seconds":151.385,"audioPreview":105230,"audioPreviewEnd":134269,"online":true,"audio":"media/world.execute%28me%29%3B/audio.ogg","jacket":"media/world.execute%28me%29%3B/jacket.jpg","difficulties":[{"ratingClass":0,"rating":3,"chartDesigner":"toaster.chart(this);","chart_path":"media/world.execute%28me%29%3B/0.aff"},{"ratingClass":1,"rating":5,"chartDesigner":"toaster.chart(this);","chart_path":"media/world.execute%28me%29%3B/1.aff"},{"ratingClass":2,"rating":8,"chartDesigner":"toaster.chart(this);","chart_path":"media/world.execute%28me%29%3B/2.aff"}]}]};</script>
 <script>(function () {
 'use strict';
 const __defs = {}, __cache = {};
@@ -1840,6 +1840,7 @@ function mapSong(s, url) {
     bgUrl: url(s.background_path),
     jacketUrl: url(s.jacket),
     audioUrl: url(s.audio),
+    online: s.online === true,
     previewUrl: url(s.preview_audio),
     seconds: s.audio_seconds,
     preview: [s.audioPreview || 0, s.audioPreviewEnd || 0],
@@ -1958,7 +1959,9 @@ function attachLocalSongs(records) {
     localVersion: performance.now(), preview: song.preview || [0, 12000],
     jacketUrl: cover ? URL.createObjectURL(cover) : null,
   }));
-  library.songs = [...songs, ...library.songs.filter(s => !replaced.has(s.id))];
+  const localSources = new Set(songs.map(song => song.sourceId));
+  library.songs = [...songs, ...library.songs.filter(s =>
+    !replaced.has(s.id) && !(s.online && localSources.has(s.id)))];
   return songs;
 }
 
@@ -2618,6 +2621,7 @@ async function select(i, sound = true) {
   // 预览：停留 350ms 后再解码，避免快速滚动时卡顿
   cancelPreview();
   const song = library.songs[idx];
+  if (song.online && !sound) return;
   const revision = previewRevision;
   previewTimer = setTimeout(async () => {
     try {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>infarcsus</title>
+<title>PC Spatial Link</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 2 30 16 16 30 2 16z%22 fill=%22%236D4199%22/%3E%3Cpath d=%22M16 2 30 16H16z%22 fill=%22%237CCEE5%22/%3E%3C/svg%3E" />
 <!-- 单文件版：由 tools/build_standalone.py 生成，零网络依赖，可 file:// 双击运行 -->
 <style>
@@ -330,7 +330,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   #title .diagram, #title .assetstat, #title .press { display: none; }
 }
 
-@media (max-width: 1440px), (max-height: 820px) {
+@media (max-width: 960px), (max-height: 620px) {
   #select.active {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto 1fr; align-items: stretch; overflow: auto;
@@ -394,160 +394,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 
-/* Large layouts preserve the original cut-panel composition, with a compact review frame layout. */
-:root {
-  --font-display: "Segoe UI Light", "Helvetica Neue", system-ui, sans-serif;
-}
-#title .brand h1 { font-weight: 250; letter-spacing: .04em; }
-#title .brand h1 span { font-weight: 350; }
-#title .brand .byline { letter-spacing: .14em; font-weight: 600; }
-#title .actions .btn:focus-visible, #select button:focus-visible {
-  outline: 2px solid #7ccbdf; outline-offset: -3px;
-}
-#title .diagram {
-  background: linear-gradient(140deg, rgba(60,44,95,.78), rgba(23,17,42,.96));
-  border-top: 1px solid rgba(160,213,240,.20);
-}
-
-#select .bg::after {
-  background:
-    radial-gradient(ellipse at 88% 17%, #e1d7ee 0%, transparent 43%),
-    linear-gradient(137deg, rgba(247,247,250,.40), rgba(235,230,249,.30) 62%, rgba(216,233,244,.52));
-}
-#select .topbar .ttl { font-weight: 300; }
-#select .cell .plate {
-  background: linear-gradient(100deg, #fbfcffed 0%, #edf0f9ed 70%, #e3dff1);
-}
-#select .cell .plate::before {
-  width: 43%; opacity: .62; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
-  background:
-    linear-gradient(125deg, transparent 16%, rgba(114,76,188,.18) 17% 38%, transparent 39% 57%, rgba(85,172,206,.23) 58% 69%, transparent 70%),
-    repeating-linear-gradient(144deg, transparent 0 14px, rgba(255,255,255,.7) 15px 16px, transparent 17px 23px),
-    linear-gradient(105deg, #e4e4f2, #e8f6f8);
-}
-#select .cell.sel .plate {
-  background: linear-gradient(100deg,#fff 14%,#f0f6fd 68%,#e2e2f6);
-  box-shadow: inset 0 0 0 1px #8cbbd7, 0 6px 16px rgba(76,54,120,.18);
-}
-#select .cell.sel .plate::before { opacity: .88; }
-#select .cell.sel .plate::after { height: 2px; }
-#select .cell .corner {
-  clip-path: polygon(30% 0,100% 0,70% 100%,0 100%);
-  background:
-    repeating-linear-gradient(135deg, transparent 0 8px, #ffffff28 9px 10px, transparent 11px 19px),
-    linear-gradient(145deg, color-mix(in srgb, var(--difficulty-accent, #347fa7), #fff 22%),
-      color-mix(in srgb, var(--difficulty-accent, #347fa7), #1c1334 43%));
-}
-#select .cell .thumb { outline: 1px solid #f8f8ff; outline-offset: -1px; }
-#select .jacketwrap .back {
-  inset: -5px; background: linear-gradient(138deg,#7566a3,#cee8f1 53%,#483871) !important;
-  box-shadow: 0 9px 26px #40335b4d;
-}
-#select .jacketwrap .back::before {
-  content: ""; position: absolute; inset: 1px; border: 1px solid #eef3fb;
-}
-#select .info {
-  background: linear-gradient(105deg,#e5e3f2,#fcfcfff0 58%,#f3f7fdf5);
-  border-top: 1px solid #a6b4d1;
-}
-#select .diffs { gap: 5px; }
-#select .diffbtn {
-  --dx: 50%; width: clamp(60px,7.3vw,105px) !important; max-width: 105px;
-  background: linear-gradient(135deg,#f9fbff,#e6e6f2) !important;
-  box-shadow: inset 0 0 0 1px #b6b6cf;
-  clip-path: polygon(16% 0,100% 0,84% 100%,0 100%);
-}
-#select .diffbtn::before {
-  content: ""; width: clamp(19px, 2.2vw, 31px); aspect-ratio: 1;
-  position: absolute; top: 34%; left: 50%; transform: translate(-50%,-50%) rotate(45deg);
-  border: 1px solid #f5f8ff;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--c), #fff 22%), color-mix(in srgb, var(--c), #221a34 35%));
-}
-#select .diffbtn .r { left: 50%; }
-#select .diffbtn .n { bottom: 4px; font-size: 9px; letter-spacing: .055em; color: #3b3350; }
-#select .diffbtn.sel {
-  transform: translateY(-2px);
-  background: linear-gradient(145deg,#fff,color-mix(in srgb, var(--c), #ececf9 70%)) !important;
-  box-shadow: inset 0 0 0 2px var(--c);
-}
-#select .start {
-  color: #fff; font-size: clamp(15px,2.2vw,22px); font-weight: 600; letter-spacing: .18em;
-  background: linear-gradient(105deg,#241b40,#55417e 65%,#6c579d);
-  text-shadow: 0 0 12px #d7d8ff6b;
-}
-#select .start span { display: flex; align-items: center; gap: 10px; }
-#select .start span::before {
-  content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: #a0e5ec;
-  box-shadow: 0 0 14px #7bd4e8;
-}
-#select .chk {
-  clip-path: none; min-height: 27px; padding: 3px 6px;
-  white-space: nowrap; border: 1px solid #b9b5d2;
-}
-#select .chk input { margin: 0; accent-color: #614c89; }
-
-#hud .right {
-  background: linear-gradient(138deg,#301e53c9,#28213ddc 57%,#483568e8) !important;
-  border-bottom: 1px solid #ada1db81; clip-path: polygon(24% 0,100% 0,100% 100%,0 100%);
-}
-#hud .right .jk { border: 1px solid #c3cee8bd; }
-#hud .left {
-  background: linear-gradient(105deg,#30254dda,#504075a0) !important;
-  clip-path: polygon(0 0,100% 0,76% 100%,0 100%);
-}
-#hud .left::after {
-  content: "Ⅱ"; color: #e2f1ff; font-weight: 600; font-size: calc(33px * var(--hs));
-  position: absolute; top: 32%; left: 25%;
-}
-#hud .hp { background: linear-gradient(90deg,#2c224b,#514476) !important; border: 1px solid #a69ece94; }
-#hud .hp .clear { background: #9fd3e7; }
-#hud .keys .kbd { border: 1px solid #b6d8e8; }
-
-@media (min-width: 950px) and (min-height: 640px) {
-  #select.active {
-    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.86fr);
-    grid-template-rows: auto minmax(0,1fr); gap: 20px;
-    padding: 15px clamp(22px,3.2vw,58px) 28px;
-  }
-  #select .topbar { position: relative; inset: auto; grid-column: 1/-1; min-height: 38px; height: auto; padding: 0; }
-  #select .list { position: relative; inset: auto; width: auto; min-height: 0; padding: 2px 5px; mask-image: none; }
-  #select .cell { height: 64px; margin: 5px 0; transform: none; }
-  #select .cell .corner { width: 78px; height: 58px; font-size: 23px; }
-  #select .cell .thumb { width: 47px; height: 47px; }
-  #select .cell .meta { margin-left: 12px; }
-  #select .cell .meta .t { max-width: none; font-size: 16px; }
-  #select .cell .meta .a { max-width: none; font-size: 12px; }
-  #select .cell .tag { display: block; opacity: .7; font-size: 9px; right: 8px; }
-  #select .detail { position: relative; inset: auto; width: auto; min-width: 0; align-items: stretch; gap: 10px; overflow-y: auto; padding: 7px 8px; }
-  #select .jacketwrap { width: min(46%,35vh,264px); flex: none; align-self: flex-end; }
-  #select .info { width: 100%; padding: 10px 15px; }
-  #select .diffs { justify-content: flex-end; }
-  #select .diffbtn { height: 56px; }
-  #select .go { gap: 8px; }
-  #select .start { width: 100%; height: 47px; --h: 47px; }
-  #select .hint { display: none; }
-}
-
-@media (max-height: 420px) {
-  #select .detail { gap: 4px; }
-  #select .jacketwrap { width: min(32%, 14vh, 84px); }
-  #select .start { --h: 36px; height: 36px; }
-}
-
-@media (max-width: 540px) and (max-height: 380px) {
-  #select.active { gap: 5px; padding: 6px 10px 8px; }
-  #select .list { min-height: 48px; max-height: 57px; }
-  #select .cell { height: 41px; }
-  #select .cell .corner { height: 40px; }
-  #select .cell .thumb { width: 32px; height: 32px; }
-  #select .diffbtn { height: 37px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #title .bg, #title .press, #select .jacketwrap .jk { animation: none; }
-}
-
-
 #select .chk { clip-path: none; white-space: nowrap; }
 #select .empty-library { display: none; }
 #select.library-empty .list, #select.library-empty .detail, #select.library-empty .hint { display: none; }
@@ -565,6 +411,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   #select .start { --h: 36px; height: 36px; }
 }
 
+
+@media (min-width: 961px) and (min-height: 621px) {
+  #select .jacketwrap { width: min(30vw, 52vh, max(120px, calc(100dvh - 496px))); flex: none; }
+  #select .detail { overflow: auto; padding: 6px; }
+  #select .diffs { max-width: 100%; }
+  #select .diffbtn { min-width: 0; }
+  #select .start { --h: 62px; height: 62px; flex: none; }
+}
 </style>
 </head>
 <body>
@@ -578,12 +432,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       <div class="veil"></div>
       <div class="brand">
         <div class="pre">VIBE CODING · PC KEYBOARD × MOUSE</div>
-        <h1>infarcsus<span>键鼠双维度音游</span></h1>
+        <h1>PC Spatial Link<span>键鼠双维度音游</span></h1>
         <div class="byline">By:Eijied</div>
         <div class="slogan"><b>左手</b>敲鼓点，<em>右手</em>在空中画弧线。</div>
-        <div class="desc">用 A、S、D、F 打地面节拍，按住鼠标左键跟随音弧。纯 4K 模式只用键盘。</div>
+        <div class="desc">《Arcaea》是「地面 4 轨 + 空中三维音弧」的双维度音游，PC 端过去只能用键盘映射，丢掉了拖拽音弧的灵魂。
+          本作把鼠标重构为三维空间探针：左手 4 键负责地面节奏，右手在透视空间里直接牵引音弧、点击天空音符。</div>
         <div class="actions">
           <button class="btn cut accent" data-act="start">开始游戏 START</button>
+          <button class="btn cut ghost" data-act="tutorial">教学曲</button>
           <button class="btn cut ghost" data-act="settings">设置</button>
         </div>
       </div>
@@ -601,15 +457,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       <div class="topbar">
         <button class="back cut-r" data-act="back">◀ BACK</button>
         <div class="ttl">SONG SELECT</div>
-        <button class="btn cut light" data-act="import" title="选择曲包文件夹，按住 Shift 可选散文件">导入曲包</button>
+        <button class="btn cut light" data-act="import" title="选曲包文件夹；按住 Shift 可选旧版 HTML 或散文件">导入本地曲包 (.ogg + .aff)</button>
         <button class="btn cut light" data-act="settings">设置</button>
-        <input type="file" id="importInput" multiple accept=".ogg,.mp3,.wav,.aff,.jpg,.jpeg,.png,.json" hidden />
+        <input type="file" id="importInput" multiple accept=".ogg,.mp3,.wav,.aff,.jpg,.jpeg,.png,.json,.html" hidden />
         <input type="file" id="importDir" webkitdirectory multiple hidden />
       </div>
       <div class="empty-library">
         <h2>导入本地曲包</h2>
         <p>先解压曲包，再选择含有曲目子文件夹的目录。</p>
-        <button class="btn cut accent" data-act="import">选择曲包文件夹</button>
+        <button class="btn cut accent" data-act="classic">选择旧版 HTML</button>
+        <button class="btn cut light" data-act="import">选择曲包文件夹</button>
       </div>
       <div class="list"></div>
       <div class="detail">
@@ -624,7 +481,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
           <div class="mode"><button data-mode="dual">双维度 键+鼠</button><button data-mode="4k">纯 4K</button></div>
           <label class="chk cut"><input type="checkbox" id="autoplay" /> AUTO 演示</label>
           <label class="chk cut"><input type="checkbox" id="relaxed" /> 宽松判定</label>
-          <button class="start cut-l" data-act="play" aria-label="开始对局"><span>开始对局</span></button>
+          <button class="start cut-l" data-act="play" aria-label="START"><i></i></button>
         </div>
       </div>
       <div class="hint"><span class="kbd">↑</span><span class="kbd">↓</span> 选曲 <span class="kbd">←</span><span class="kbd">→</span> 难度 <span class="kbd">Tab</span> 切换 4K <span class="kbd">Enter</span> 开始 <span class="kbd">Esc</span> 返回</div>
@@ -808,7 +665,7 @@ const FB = {
     g.fillStyle = rgba(light ? T.ink : '#000000', light ? 0.18 : 0.55);
     g.beginPath(); g.moveTo(w * 0.32, 0); g.lineTo(w * 0.5, h * 0.2); g.lineTo(w * 0.68, 0); g.fill();
     // 透视网格
-    g.strokeStyle = rgba(glow, light ? 0.19 : 0.22); g.lineWidth = 2;
+    g.strokeStyle = rgba(glow, light ? 0.25 : 0.35); g.lineWidth = 2;
     const vx = w / 2, vy = h * 0.2;
     for (let i = -12; i <= 12; i++) { g.beginPath(); g.moveTo(vx, vy); g.lineTo(vx + i * w * 0.12, h); g.stroke(); }
     for (let k = 1; k < 14; k++) { const y = vy + (h - vy) * Math.pow(k / 14, 2.2); g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
@@ -1010,7 +867,7 @@ const PRELOAD = {
     'sfx.shutterClose', 'sfx.shutterOpen', 'sfx.trackClear', 'sfx.trackFail', 'sfx.trackPure', 'sfx.grade'],
   fonts: [
     ['Exo', 'font.exo.light', 300], ['Exo', 'font.exo.regular', 400], ['Exo', 'font.exo.medium', 500], ['Exo', 'font.exo.semibold', 600],
-    ['GeosansLight', 'font.geosans', 400],
+    ['GeosansLight', 'font.geosans', 400], ['L2', 'font.l2.regular', 400], ['L2', 'font.l2.semibold', 600],
     ['Noto Sans CJK SC', 'font.noto.sc', 400],
   ],
 };
@@ -2043,10 +1900,12 @@ let localDatabase, localRestore;
 function openLocalLibrary() {
   if (!localDatabase) {
     localDatabase = new Promise((resolve, reject) => {
-      const request = indexedDB.open('infarcsus-local-library', 1);
+      const request = indexedDB.open('infarcsus-local-library', 2);
       request.onupgradeneeded = () => {
-        request.result.createObjectStore('catalog', { keyPath: 'id' });
-        request.result.createObjectStore('media');
+        const db = request.result;
+        if (!db.objectStoreNames.contains('catalog')) db.createObjectStore('catalog', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('media')) db.createObjectStore('media');
+        if (!db.objectStoreNames.contains('appearance')) db.createObjectStore('appearance');
       };
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
@@ -2066,10 +1925,13 @@ async function localRead(store, key) {
   });
 }
 
-async function saveLocalRecords(records) {
+async function saveLocalRecords(records, appearance) {
   const db = await openLocalLibrary();
   await new Promise((resolve, reject) => {
-    const transaction = db.transaction(['catalog', 'media'], 'readwrite');
+    const stores = ['catalog', 'media'];
+    if (appearance) stores.push('appearance');
+    const transaction = db.transaction(stores, 'readwrite');
+    if (appearance) transaction.objectStore('appearance').put(appearance, 'registry');
     transaction.oncomplete = resolve;
     transaction.onabort = () => reject(transaction.error || new Error('本地曲库写入失败'));
     for (const { meta, media } of records) {
@@ -2089,8 +1951,11 @@ function attachLocalSongs(records) {
     }
     audioCache.delete(song);
   }
-  const songs = records.map(({ cover, ...song }) => ({
-    ...song, imported: true, local: true, localVersion: performance.now(), preview: [0, 12000],
+  const ordered = records.slice().sort((a, b) =>
+    (a.legacyOrder ?? Infinity) - (b.legacyOrder ?? Infinity));
+  const songs = ordered.map(({ cover, ...song }) => ({
+    ...song, imported: song.legacyOrder == null, local: true,
+    localVersion: performance.now(), preview: song.preview || [0, 12000],
     jacketUrl: cover ? URL.createObjectURL(cover) : null,
   }));
   library.songs = [...songs, ...library.songs.filter(s => !replaced.has(s.id))];
@@ -2182,6 +2047,83 @@ async function importFiles(fileList) {
 }
 
 Object.defineProperty(__exports, 'restoreLocalSongs', { get: () => restoreLocalSongs, enumerable: true });
+
+
+function legacyDataBlob(url, allowed) {
+  if (typeof url !== 'string') throw new Error('旧版资源格式无效');
+  const comma = url.indexOf(',');
+  const mime = /^data:([^;]+);base64$/i.exec(url.slice(0, comma))?.[1]?.toLowerCase();
+  if (comma < 0 || !allowed.test(mime || '')) throw new Error('旧版资源格式无效');
+  const encoded = url.slice(comma + 1);
+  let bytes;
+  if (typeof Uint8Array.fromBase64 === 'function') {
+    bytes = Uint8Array.fromBase64(encoded);
+  } else {
+    const binary = atob(encoded);
+    bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+  }
+  return new Blob([bytes], { type: mime });
+}
+
+async function restoreClassicAppearance() {
+  if (Object.keys(window.__SL_INLINE.registry).length) return;
+  try {
+    const saved = await localRead('appearance', 'registry');
+    if (saved && typeof saved === 'object') window.__SL_INLINE.registry = saved;
+  } catch (error) {
+    console.warn('[appearance]', error.message);
+  }
+}
+
+async function importLegacyHtml(file) {
+  if (file.size < 1000 || file.size > 240 * 1024 * 1024) throw new Error('请选择原来的完整 HTML');
+  let text = await file.text();
+  const marker = '<script>window.__SL_INLINE = ';
+  const first = text.indexOf(marker);
+  const end = text.indexOf(';</' + 'script>', first + marker.length);
+  if (first < 0 || end < 0) throw new Error('找不到旧版内嵌曲库');
+  const payload = JSON.parse(text.slice(first + marker.length, end));
+  text = '';
+  if (!Array.isArray(payload.songs) || !payload.songs.length || payload.songs.length > 80 ||
+      !payload.registry || typeof payload.registry !== 'object') throw new Error('旧版内嵌资源不完整');
+  const safeRegistry = Object.fromEntries(Object.entries(payload.registry).filter(([key, value]) =>
+    /^[a-zA-Z0-9_.-]{1,80}$/.test(key) && typeof value?.path === 'string' &&
+    /^data:(?:image\/(?:png|jpeg|webp)|audio\/(?:wav|ogg|flac)|font\/(?:ttf|otf|woff2));base64,[a-zA-Z0-9+/=]+$/.test(value.path)
+  ).map(([key, value]) => [key, { path: value.path }]));
+  if (!Object.keys(safeRegistry).length) throw new Error('找不到可用的旧版贴图');
+
+  const records = [];
+  for (const [legacyOrder, original] of payload.songs.entries()) {
+    const { title, artist, bpm, seconds, preview, difficulties } = mapSong(original, path => path || null);
+    const audio = legacyDataBlob(original.audio, /^audio\/(?:ogg|wav|mpeg|flac)$/);
+    const id = 'local:' + encodeURIComponent(title) + ':' + audio.size;
+    if (records.some(record => record.meta.id === id)) continue;
+    const cover = original.jacket ? legacyDataBlob(original.jacket, /^image\/(?:png|jpeg|webp)$/) : null;
+    const charts = {};
+    const levels = [];
+    for (const { affText, rc, rating, plus, designer } of difficulties) {
+      if (!Number.isInteger(rc) || rc < 0 || rc > 4 || typeof affText !== 'string' || charts[rc]) continue;
+      if (!parseAff(affText, { name: title + '/' + rc }).totalCombo) continue;
+      charts[rc] = affText;
+      const number = Number(rating);
+      levels.push({ rc, rating: Number.isFinite(number) ? Math.max(0, Math.min(20, number)) : 0, plus, designer });
+    }
+    if (levels.length) records.push({
+      meta: { id, sourceId: original.id, legacyOrder, title, artist,
+        bpm: /^[\d .+~–-]{1,26}$/.test(bpm) ? bpm : '—',
+        seconds: Number.isFinite(seconds) && seconds > 0 ? seconds : null,
+        preview: preview.every(t => Number.isFinite(t) && t >= 0) ? preview : [0, 12000],
+        cover, difficulties: levels },
+      media: { audio, charts },
+    });
+  }
+  if (!records.length) throw new Error('找不到包含谱面的旧曲');
+  await saveLocalRecords(records, safeRegistry);
+  return records.length;
+}
+
+Object.defineProperty(__exports, 'restoreClassicAppearance', { get: () => restoreClassicAppearance, enumerable: true });
+Object.defineProperty(__exports, 'importLegacyHtml', { get: () => importLegacyHtml, enumerable: true });
 
 
 Object.defineProperty(__exports, "library", { get: () => library, enumerable: true });
@@ -2328,7 +2270,6 @@ async function enter() {
   $('.bg', root).style.backgroundImage = cssUrl('bg.title');
   const available = library.songs.length;
   $('.assetstat', root).textContent = available ? `${available} 首曲目` : '导入本地曲包开始游玩';
-  if (!available) $('[data-act="start"]', root).textContent = '打开曲库';
   const fx = $('canvas.fx', root), dg = $('.diagram canvas', root);
   const start = performance.now();
   const loop = (now) => {
@@ -2346,6 +2287,7 @@ async function enter() {
     e.stopPropagation();
     playSfx('sfx.click', 0.7);
     if (b.dataset.act === 'start') go('select');
+    if (b.dataset.act === 'tutorial') go('select', { focus: 'tutorial' });
     if (b.dataset.act === 'settings') openSettings();
   };
   onKey = async (e) => {
@@ -2493,7 +2435,7 @@ function drawDiagram(c, t) {
   g.fillStyle = rgba(T.arcBlue, 0.6 + 0.4 * Math.sin(t * 6));
   g.beginPath(); g.moveTo(mx, my); g.ellipse(mx, my + mh / 2, mw / 2, mh / 2, 0, Math.PI, Math.PI * 1.5); g.lineTo(mx, my + mh * 0.4); g.closePath(); g.fill();
   g.fillStyle = T.selectHi; g.font = `500 ${Math.round(h * 0.06)}px ${T.fontUi}`; g.textAlign = 'left';
-  g.fillText('右手鼠标 · 拖动音弧 / 点击天键', R.x, h * 0.96);
+  g.fillText('右手鼠标 · 按住牵引 Arc / 点击 ArcTap', R.x, h * 0.96);
 }
 
 Object.defineProperty(__exports, "enter", { get: () => enter, enumerable: true });
@@ -2506,12 +2448,13 @@ __def("src/ui/select.js", function (__exports, __req) {
 const { $, go, openSettings, toast } = __req("src/ui/common.js");
 const { cssUrl, loadImageUrl, getImage } = __req("src/core/loader.js");
 const { playSfx, playPreview, stopPreview, unlockAudio } = __req("src/core/audio.js");
-const { library, loadPreview, loadChart, importFiles, restoreLocalSongs } = __req("src/game/library.js");
+const { library, loadPreview, loadChart, importFiles, restoreLocalSongs, importLegacyHtml } = __req("src/game/library.js");
 const { DIFF_NAMES, DIFF_SHORT, diffColor } = __req("src/theme/tokens.js");
 const { FB } = __req("src/render/fallbackArt.js");
 const { settings, saveSettings } = __req("src/core/settings.js");
 
 // 难度按钮贴图中菱形中心的横向比例（实测 difficulty_selector_{0..4}.png）
+const DIAMOND_X = [0.645, 0.5, 0.5, 0.5, 0.52];
 let root, idx = 0, rc = 2, onKey = null, previewTimer = 0, previewRevision = 0;
 const jacketCache = new Map();
 
@@ -2534,9 +2477,12 @@ async function enter(params = {}) {
   root = $('#select');
   $('.bg', root).style.backgroundImage = cssUrl('bg.select');
   $('.jacketwrap .back', root).style.backgroundImage = cssUrl('ui.jacketBack');
+  $('.start i', root).style.backgroundImage = cssUrl('ui.start');
   $('#autoplay').checked = false;
   $('#relaxed').checked = settings.relaxed;
-  if (params.focus) idx = Math.max(0, library.songs.findIndex((s) => s.id === params.focus));
+  if (params.focus) idx = Math.max(0, library.songs.findIndex(s =>
+    s.id === params.focus || s.sourceId === params.focus ||
+    (params.focus === 'tutorial' && s.title === 'Arcaea Tutorial')));
   if (params.songId) idx = Math.max(0, library.songs.findIndex((s) => s.id === params.songId));
   if (params.rc !== undefined) rc = params.rc;
   idx = Math.max(0, Math.min(idx, library.songs.length - 1));
@@ -2544,6 +2490,10 @@ async function enter(params = {}) {
   await select(idx, false);
 
   root.onclick = async (e) => {
+    if (e.target.closest('[data-act="classic"]')) {
+      $('#importInput').click();
+      return;
+    }
     if (e.target.closest('[data-act="import"]')) {
       (e.shiftKey ? $('#importInput') : $('#importDir')).click();
       return;
@@ -2571,6 +2521,12 @@ async function enter(params = {}) {
     button.disabled = true;
     toast('正在整理本地曲包…');
     try {
+      if (files.length === 1 && /\.html?$/i.test(files[0].name)) {
+        toast('正在恢复旧版贴图和曲库…');
+        await importLegacyHtml(files[0]);
+        location.reload();
+        return;
+      }
       const { added, saved } = await importFiles(files);
       if (!added.length) { toast('未识别到曲包：每首需要音频和 AFF 谱面'); return; }
       toast(`已导入 ${added.length} 首 · ${saved ? '已保存在当前浏览器' : '仅本次页面可用'}`);
@@ -2631,7 +2587,8 @@ function renderList() {
     const el = document.createElement('div');
     el.className = 'cell' + (i === idx ? ' sel' : '');
     el.dataset.i = i;
-    el.style.setProperty('--difficulty-accent', diffColor(d?.rc ?? 0));
+    el.style.setProperty('--cell-img', cssUrl(i === idx ? 'ui.cell.selected' : 'ui.cell'));
+    el.style.setProperty('--corner-img', cssUrl('ui.corner.' + (d ? d.rc : 0)));
     el.innerHTML = `<div class="plate"></div>
       <div class="corner">${d ? d.rating : '-'}${d && d.plus ? '<small>+</small>' : ''}</div>
       <div class="thumb"></div>
@@ -2651,6 +2608,7 @@ async function select(i, sound = true) {
   const cells = root.querySelectorAll('.cell');
   cells.forEach((c, k) => {
     c.classList.toggle('sel', k === idx);
+    c.style.setProperty('--cell-img', cssUrl(k === idx ? 'ui.cell.selected' : 'ui.cell'));
     // 卡片随距离向左缩进 —— 形成弧形转盘感
     c.style.setProperty('--off', String(k === idx ? 36 : -Math.min(60, Math.abs(k - idx) * 8)));
   });
@@ -2680,8 +2638,8 @@ async function renderDetail(song) {
   $('.info .t', root).textContent = song.title;
   $('.info .a', root).textContent = song.artist;
   const kv = $('.info .kv', root);
-  kv.innerHTML = `<span>BPM<b>${song.bpm || '—'}</b></span>${d?.designer ? '<span>谱师<b class="designer"></b></span>' : ''}<span>物量<b class="nc">…</b></span>${song.seconds ? `<span>时长<b>${Math.floor(song.seconds / 60)}:${String(Math.round(song.seconds % 60)).padStart(2, '0')}</b></span>` : ''}`;
-  if (d?.designer) $('.designer', kv).textContent = d.designer;
+  kv.innerHTML = `<span>BPM<b>${song.bpm || '—'}</b></span><span>谱师<b></b></span><span>物量<b class="nc">…</b></span>${song.seconds ? `<span>时长<b>${Math.floor(song.seconds / 60)}:${String(Math.round(song.seconds % 60)).padStart(2, '0')}</b></span>` : ''}`;
+  kv.querySelectorAll('b')[1].textContent = d ? d.designer : '—';
   if (d) loadChart(song, d).then((c) => {
     if (library.songs[idx] !== song) return;
     const nc = $('.nc', kv);
@@ -2701,14 +2659,19 @@ async function renderDetail(song) {
     b.dataset.rc = r;
     b.disabled = !dd;
     b.style.setProperty('--c', diffColor(r));
-    b.setAttribute('aria-pressed', String(Boolean(dd && dd === d)));
-    b.innerHTML = `<span class="n">${DIFF_NAMES[r]}</span><span class="r">${ratingText(dd)}</span>`;
+    const key = `ui.diff.${r}${d && dd === d ? '.sel' : ''}`;
+    const im = getImage(key);
+    b.style.backgroundImage = cssUrl(key);
+    b.style.width = Math.round(74 * im.width / im.height) + 'px';
+    b.style.setProperty('--dx', DIAMOND_X[r] * 100 + '%');
+    // 贴图自带 PAST/PRESENT… 字样；程序化占位时才补文字
+    b.innerHTML = `${im.__fallback ? `<span class="n">${DIFF_NAMES[r]}</span>` : ''}<span class="r">${ratingText(dd)}</span>`;
     b.title = DIFF_SHORT[r];
     box.appendChild(b);
   }
   // 列表角标同步当前难度
   const cell = root.querySelectorAll('.cell')[idx];
-  if (cell && d) { cell.style.setProperty('--difficulty-accent', diffColor(d.rc)); $('.corner', cell).innerHTML = `${d.rating}${d.plus ? '<small>+</small>' : ''}`; }
+  if (cell && d) { cell.style.setProperty('--corner-img', cssUrl('ui.corner.' + d.rc)); $('.corner', cell).innerHTML = `${d.rating}${d.plus ? '<small>+</small>' : ''}`; }
 }
 
 async function startPlay() {
@@ -3118,7 +3081,7 @@ function createStageRenderer(canvas) {
     }
     // 地面判定线（track_critical_line 1×27 横向拉伸）
     project(-2, 0, 0, tmp); project(2, 0, 0, tmp2);
-    const crit = getImage('track.critical'), ch = Math.max(2, 15 * stage.fxScale);
+    const crit = getImage('track.critical'), ch = 27 * stage.fxScale * 0.9;
     g.globalCompositeOperation = 'lighter';
     g.drawImage(crit, tmp.x - 6, stage.judgeY - ch / 2, tmp2.x - tmp.x + 12, ch);
     g.drawImage(crit, tmp.x - 6, stage.judgeY - ch / 2, tmp2.x - tmp.x + 12, ch);
@@ -3127,7 +3090,7 @@ function createStageRenderer(canvas) {
     g.globalCompositeOperation = 'lighter';
     // 天空判定线（air_input 1×51）—— x 范围 [-0.5, 1.5]，即与轨道同宽
     project(arcX(-0.5), arcY(1), 0, tmp); project(arcX(1.5), arcY(1), 0, tmp2);
-    const air = getImage('track.air'), ah = Math.max(2, 11 * stage.fxScale);
+    const air = getImage('track.air'), ah = 51 * stage.fxScale * 0.8;
     g.drawImage(air, tmp.x, tmp.y - ah / 2, tmp2.x - tmp.x, ah);
     g.globalCompositeOperation = 'source-over';
     const lbl = getImage('track.skylabel');
@@ -4173,7 +4136,7 @@ const { loadRegistry, preload, loadFonts, loaded, missing } = __req("src/core/lo
 const { PRELOAD } = __req("src/render/assetMap.js");
 const { loadSfx, applyVolumes, unlockAudio } = __req("src/core/audio.js");
 const { bindInput } = __req("src/core/input.js");
-const { loadLibrary } = __req("src/game/library.js");
+const { loadLibrary, restoreClassicAppearance } = __req("src/game/library.js");
 const { registerScreen, go } = __req("src/ui/common.js");
 const title = __req("src/ui/title.js");
 const select = __req("src/ui/select.js");
@@ -4186,6 +4149,7 @@ const step = (p) => { bar.style.width = Math.round(p * 100) + '%'; };
 async function boot() {
   loadTokens();
   step(0.05);
+  await restoreClassicAppearance();
   await loadRegistry();
   step(0.15);
   await Promise.race([loadFonts(PRELOAD.fonts), new Promise((r) => setTimeout(r, 4000))]);

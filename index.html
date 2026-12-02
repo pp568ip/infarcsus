@@ -393,6 +393,160 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   #result .wrap > :first-child { display: none; }
 }
 
+
+/* Large layouts preserve the original cut-panel composition, with a compact review frame layout. */
+:root {
+  --font-display: "Segoe UI Light", "Helvetica Neue", system-ui, sans-serif;
+}
+#title .brand h1 { font-weight: 250; letter-spacing: .04em; }
+#title .brand h1 span { font-weight: 350; }
+#title .brand .byline { letter-spacing: .14em; font-weight: 600; }
+#title .actions .btn:focus-visible, #select button:focus-visible {
+  outline: 2px solid #7ccbdf; outline-offset: -3px;
+}
+#title .diagram {
+  background: linear-gradient(140deg, rgba(60,44,95,.78), rgba(23,17,42,.96));
+  border-top: 1px solid rgba(160,213,240,.20);
+}
+
+#select .bg::after {
+  background:
+    radial-gradient(ellipse at 88% 17%, #e1d7ee 0%, transparent 43%),
+    linear-gradient(137deg, rgba(247,247,250,.40), rgba(235,230,249,.30) 62%, rgba(216,233,244,.52));
+}
+#select .topbar .ttl { font-weight: 300; }
+#select .cell .plate {
+  background: linear-gradient(100deg, #fbfcffed 0%, #edf0f9ed 70%, #e3dff1);
+}
+#select .cell .plate::before {
+  width: 43%; opacity: .62; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(125deg, transparent 16%, rgba(114,76,188,.18) 17% 38%, transparent 39% 57%, rgba(85,172,206,.23) 58% 69%, transparent 70%),
+    repeating-linear-gradient(144deg, transparent 0 14px, rgba(255,255,255,.7) 15px 16px, transparent 17px 23px),
+    linear-gradient(105deg, #e4e4f2, #e8f6f8);
+}
+#select .cell.sel .plate {
+  background: linear-gradient(100deg,#fff 14%,#f0f6fd 68%,#e2e2f6);
+  box-shadow: inset 0 0 0 1px #8cbbd7, 0 6px 16px rgba(76,54,120,.18);
+}
+#select .cell.sel .plate::before { opacity: .88; }
+#select .cell.sel .plate::after { height: 2px; }
+#select .cell .corner {
+  clip-path: polygon(30% 0,100% 0,70% 100%,0 100%);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 8px, #ffffff28 9px 10px, transparent 11px 19px),
+    linear-gradient(145deg, color-mix(in srgb, var(--difficulty-accent, #347fa7), #fff 22%),
+      color-mix(in srgb, var(--difficulty-accent, #347fa7), #1c1334 43%));
+}
+#select .cell .thumb { outline: 1px solid #f8f8ff; outline-offset: -1px; }
+#select .jacketwrap .back {
+  inset: -5px; background: linear-gradient(138deg,#7566a3,#cee8f1 53%,#483871) !important;
+  box-shadow: 0 9px 26px #40335b4d;
+}
+#select .jacketwrap .back::before {
+  content: ""; position: absolute; inset: 1px; border: 1px solid #eef3fb;
+}
+#select .info {
+  background: linear-gradient(105deg,#e5e3f2,#fcfcfff0 58%,#f3f7fdf5);
+  border-top: 1px solid #a6b4d1;
+}
+#select .diffs { gap: 5px; }
+#select .diffbtn {
+  --dx: 50%; width: clamp(60px,7.3vw,105px) !important; max-width: 105px;
+  background: linear-gradient(135deg,#f9fbff,#e6e6f2) !important;
+  box-shadow: inset 0 0 0 1px #b6b6cf;
+  clip-path: polygon(16% 0,100% 0,84% 100%,0 100%);
+}
+#select .diffbtn::before {
+  content: ""; width: clamp(19px, 2.2vw, 31px); aspect-ratio: 1;
+  position: absolute; top: 34%; left: 50%; transform: translate(-50%,-50%) rotate(45deg);
+  border: 1px solid #f5f8ff;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c), #fff 22%), color-mix(in srgb, var(--c), #221a34 35%));
+}
+#select .diffbtn .r { left: 50%; }
+#select .diffbtn .n { bottom: 4px; font-size: 9px; letter-spacing: .055em; color: #3b3350; }
+#select .diffbtn.sel {
+  transform: translateY(-2px);
+  background: linear-gradient(145deg,#fff,color-mix(in srgb, var(--c), #ececf9 70%)) !important;
+  box-shadow: inset 0 0 0 2px var(--c);
+}
+#select .start {
+  color: #fff; font-size: clamp(15px,2.2vw,22px); font-weight: 600; letter-spacing: .18em;
+  background: linear-gradient(105deg,#241b40,#55417e 65%,#6c579d);
+  text-shadow: 0 0 12px #d7d8ff6b;
+}
+#select .start span { display: flex; align-items: center; gap: 10px; }
+#select .start span::before {
+  content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: #a0e5ec;
+  box-shadow: 0 0 14px #7bd4e8;
+}
+#select .chk {
+  clip-path: none; min-height: 27px; padding: 3px 6px;
+  white-space: nowrap; border: 1px solid #b9b5d2;
+}
+#select .chk input { margin: 0; accent-color: #614c89; }
+
+#hud .right {
+  background: linear-gradient(138deg,#301e53c9,#28213ddc 57%,#483568e8) !important;
+  border-bottom: 1px solid #ada1db81; clip-path: polygon(24% 0,100% 0,100% 100%,0 100%);
+}
+#hud .right .jk { border: 1px solid #c3cee8bd; }
+#hud .left {
+  background: linear-gradient(105deg,#30254dda,#504075a0) !important;
+  clip-path: polygon(0 0,100% 0,76% 100%,0 100%);
+}
+#hud .left::after {
+  content: "Ⅱ"; color: #e2f1ff; font-weight: 600; font-size: calc(33px * var(--hs));
+  position: absolute; top: 32%; left: 25%;
+}
+#hud .hp { background: linear-gradient(90deg,#2c224b,#514476) !important; border: 1px solid #a69ece94; }
+#hud .hp .clear { background: #9fd3e7; }
+#hud .keys .kbd { border: 1px solid #b6d8e8; }
+
+@media (min-width: 950px) and (min-height: 640px) {
+  #select.active {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.86fr);
+    grid-template-rows: auto minmax(0,1fr); gap: 20px;
+    padding: 15px clamp(22px,3.2vw,58px) 28px;
+  }
+  #select .topbar { position: relative; inset: auto; grid-column: 1/-1; min-height: 38px; height: auto; padding: 0; }
+  #select .list { position: relative; inset: auto; width: auto; min-height: 0; padding: 2px 5px; mask-image: none; }
+  #select .cell { height: 64px; margin: 5px 0; transform: none; }
+  #select .cell .corner { width: 78px; height: 58px; font-size: 23px; }
+  #select .cell .thumb { width: 47px; height: 47px; }
+  #select .cell .meta { margin-left: 12px; }
+  #select .cell .meta .t { max-width: none; font-size: 16px; }
+  #select .cell .meta .a { max-width: none; font-size: 12px; }
+  #select .cell .tag { display: block; opacity: .7; font-size: 9px; right: 8px; }
+  #select .detail { position: relative; inset: auto; width: auto; min-width: 0; align-items: stretch; gap: 10px; overflow-y: auto; padding: 7px 8px; }
+  #select .jacketwrap { width: min(46%,35vh,264px); flex: none; align-self: flex-end; }
+  #select .info { width: 100%; padding: 10px 15px; }
+  #select .diffs { justify-content: flex-end; }
+  #select .diffbtn { height: 56px; }
+  #select .go { gap: 8px; }
+  #select .start { width: 100%; height: 47px; --h: 47px; }
+  #select .hint { display: none; }
+}
+
+@media (max-height: 420px) {
+  #select .detail { gap: 4px; }
+  #select .jacketwrap { width: min(32%, 14vh, 84px); }
+  #select .start { --h: 36px; height: 36px; }
+}
+
+@media (max-width: 540px) and (max-height: 380px) {
+  #select.active { gap: 5px; padding: 6px 10px 8px; }
+  #select .list { min-height: 48px; max-height: 57px; }
+  #select .cell { height: 41px; }
+  #select .cell .corner { height: 40px; }
+  #select .cell .thumb { width: 32px; height: 32px; }
+  #select .diffbtn { height: 37px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #title .bg, #title .press, #select .jacketwrap .jk { animation: none; }
+}
+
 </style>
 </head>
 <body>
@@ -430,7 +584,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       <div class="topbar">
         <button class="back cut-r" data-act="back">◀ BACK</button>
         <div class="ttl">SONG SELECT</div>
-        <button class="btn cut light" data-act="import">导入曲包</button>
+        <button class="btn cut light" data-act="import" title="选择曲包文件夹，按住 Shift 可选散文件">导入曲包</button>
         <button class="btn cut light" data-act="settings">设置</button>
         <input type="file" id="importInput" multiple accept=".ogg,.mp3,.wav,.aff,.jpg,.jpeg,.png,.json" hidden />
         <input type="file" id="importDir" webkitdirectory multiple hidden />
@@ -448,7 +602,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
           <div class="mode"><button data-mode="dual">双维度 键+鼠</button><button data-mode="4k">纯 4K</button></div>
           <label class="chk cut"><input type="checkbox" id="autoplay" /> AUTO 演示</label>
           <label class="chk cut"><input type="checkbox" id="relaxed" /> 宽松判定</label>
-          <button class="start cut-l" data-act="play" aria-label="开始对局"><i></i></button>
+          <button class="start cut-l" data-act="play" aria-label="开始对局"><span>开始对局</span></button>
         </div>
       </div>
       <div class="hint"><span class="kbd">↑</span><span class="kbd">↓</span> 选曲 <span class="kbd">←</span><span class="kbd">→</span> 难度 <span class="kbd">Tab</span> 切换 4K <span class="kbd">Enter</span> 开始 <span class="kbd">Esc</span> 返回</div>
@@ -523,7 +677,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
   
 
-<script>window.__SL_INLINE = {"registry":{},"songs":[{"id":"afterimage","title_localized":{"en":"Afterimage"},"artist":"infarcsus Originals","bpm":"106","jacket":"media/afterimage/cover.webp","audio":"media/afterimage/track.ogg","preview_audio":"media/afterimage/preview.ogg","audio_seconds":55.34,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/afterimage/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/afterimage/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/afterimage/2.aff"}]},{"id":"glass-tide","title_localized":{"en":"Glass Tide"},"artist":"infarcsus Originals","bpm":"114","jacket":"media/glass-tide/cover.webp","audio":"media/glass-tide/track.ogg","preview_audio":"media/glass-tide/preview.ogg","audio_seconds":51.526,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/glass-tide/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/glass-tide/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/glass-tide/2.aff"}]},{"id":"velvet-circuit","title_localized":{"en":"Velvet Circuit"},"artist":"infarcsus Originals","bpm":"119","jacket":"media/velvet-circuit/cover.webp","audio":"media/velvet-circuit/track.ogg","preview_audio":"media/velvet-circuit/preview.ogg","audio_seconds":49.403,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/velvet-circuit/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/velvet-circuit/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/velvet-circuit/2.aff"}]},{"id":"blue-shift","title_localized":{"en":"Blue Shift"},"artist":"infarcsus Originals","bpm":"124","jacket":"media/blue-shift/cover.webp","audio":"media/blue-shift/track.ogg","preview_audio":"media/blue-shift/preview.ogg","audio_seconds":47.452,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/blue-shift/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/blue-shift/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/blue-shift/2.aff"}]},{"id":"paper-satellite","title_localized":{"en":"Paper Satellite"},"artist":"infarcsus Originals","bpm":"128","jacket":"media/paper-satellite/cover.webp","audio":"media/paper-satellite/track.ogg","preview_audio":"media/paper-satellite/preview.ogg","audio_seconds":46.0,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/paper-satellite/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/paper-satellite/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/paper-satellite/2.aff"}]},{"id":"night-relay","title_localized":{"en":"Night Relay"},"artist":"infarcsus Originals","bpm":"132","jacket":"media/night-relay/cover.webp","audio":"media/night-relay/track.ogg","preview_audio":"media/night-relay/preview.ogg","audio_seconds":44.636,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/night-relay/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/night-relay/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/night-relay/2.aff"}]},{"id":"copper-rain","title_localized":{"en":"Copper Rain"},"artist":"infarcsus Originals","bpm":"136","jacket":"media/copper-rain/cover.webp","audio":"media/copper-rain/track.ogg","preview_audio":"media/copper-rain/preview.ogg","audio_seconds":43.353,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/copper-rain/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/copper-rain/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/copper-rain/2.aff"}]},{"id":"parallel-light","title_localized":{"en":"Parallel Light"},"artist":"infarcsus Originals","bpm":"140","jacket":"media/parallel-light/cover.webp","audio":"media/parallel-light/track.ogg","preview_audio":"media/parallel-light/preview.ogg","audio_seconds":42.143,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/parallel-light/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/parallel-light/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/parallel-light/2.aff"}]},{"id":"soft-gravity","title_localized":{"en":"Soft Gravity"},"artist":"infarcsus Originals","bpm":"146","jacket":"media/soft-gravity/cover.webp","audio":"media/soft-gravity/track.ogg","preview_audio":"media/soft-gravity/preview.ogg","audio_seconds":40.452,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/soft-gravity/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/soft-gravity/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/soft-gravity/2.aff"}]},{"id":"mirror-drive","title_localized":{"en":"Mirror Drive"},"artist":"infarcsus Originals","bpm":"152","jacket":"media/mirror-drive/cover.webp","audio":"media/mirror-drive/track.ogg","preview_audio":"media/mirror-drive/preview.ogg","audio_seconds":38.895,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/mirror-drive/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/mirror-drive/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/mirror-drive/2.aff"}]},{"id":"half-orbit","title_localized":{"en":"Half Orbit"},"artist":"infarcsus Originals","bpm":"158","jacket":"media/half-orbit/cover.webp","audio":"media/half-orbit/track.ogg","preview_audio":"media/half-orbit/preview.ogg","audio_seconds":37.456,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/half-orbit/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/half-orbit/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/half-orbit/2.aff"}]},{"id":"second-dawn","title_localized":{"en":"Second Dawn"},"artist":"infarcsus Originals","bpm":"166","jacket":"media/second-dawn/cover.webp","audio":"media/second-dawn/track.ogg","preview_audio":"media/second-dawn/preview.ogg","audio_seconds":35.699,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/second-dawn/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/second-dawn/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/second-dawn/2.aff"}]}]};</script>
+<script>window.__SL_INLINE = {"registry":{},"songs":[{"id":"afterimage","title_localized":{"en":"Afterimage"},"artist":"infarcsus Originals","bpm":"106","jacket":"media/afterimage/cover.webp","audio":"media/afterimage/track.ogg","preview_audio":"media/afterimage/preview.ogg","audio_seconds":55.34,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/afterimage/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/afterimage/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/afterimage/2.aff"}]},{"id":"glass-tide","title_localized":{"en":"Glass Tide"},"artist":"infarcsus Originals","bpm":"114","jacket":"media/glass-tide/cover.webp","audio":"media/glass-tide/track.ogg","preview_audio":"media/glass-tide/preview.ogg","audio_seconds":51.526,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/glass-tide/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/glass-tide/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/glass-tide/2.aff"}]},{"id":"velvet-circuit","title_localized":{"en":"Velvet Circuit"},"artist":"infarcsus Originals","bpm":"119","jacket":"media/velvet-circuit/cover.webp","audio":"media/velvet-circuit/track.ogg","preview_audio":"media/velvet-circuit/preview.ogg","audio_seconds":49.403,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/velvet-circuit/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/velvet-circuit/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/velvet-circuit/2.aff"}]},{"id":"blue-shift","title_localized":{"en":"Blue Shift"},"artist":"infarcsus Originals","bpm":"124","jacket":"media/blue-shift/cover.webp","audio":"media/blue-shift/track.ogg","preview_audio":"media/blue-shift/preview.ogg","audio_seconds":47.452,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/blue-shift/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/blue-shift/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/blue-shift/2.aff"}]},{"id":"paper-satellite","title_localized":{"en":"Paper Satellite"},"artist":"infarcsus Originals","bpm":"128","jacket":"media/paper-satellite/cover.webp","audio":"media/paper-satellite/track.ogg","preview_audio":"media/paper-satellite/preview.ogg","audio_seconds":46.0,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/paper-satellite/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/paper-satellite/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/paper-satellite/2.aff"}]},{"id":"night-relay","title_localized":{"en":"Night Relay"},"artist":"infarcsus Originals","bpm":"132","jacket":"media/night-relay/cover.webp","audio":"media/night-relay/track.ogg","preview_audio":"media/night-relay/preview.ogg","audio_seconds":44.636,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/night-relay/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/night-relay/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/night-relay/2.aff"}]},{"id":"copper-rain","title_localized":{"en":"Copper Rain"},"artist":"infarcsus Originals","bpm":"136","jacket":"media/copper-rain/cover.webp","audio":"media/copper-rain/track.ogg","preview_audio":"media/copper-rain/preview.ogg","audio_seconds":43.353,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/copper-rain/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/copper-rain/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/copper-rain/2.aff"}]},{"id":"parallel-light","title_localized":{"en":"Parallel Light"},"artist":"infarcsus Originals","bpm":"140","jacket":"media/parallel-light/cover.webp","audio":"media/parallel-light/track.ogg","preview_audio":"media/parallel-light/preview.ogg","audio_seconds":42.143,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/parallel-light/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/parallel-light/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/parallel-light/2.aff"}]},{"id":"soft-gravity","title_localized":{"en":"Soft Gravity"},"artist":"infarcsus Originals","bpm":"146","jacket":"media/soft-gravity/cover.webp","audio":"media/soft-gravity/track.ogg","preview_audio":"media/soft-gravity/preview.ogg","audio_seconds":40.452,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/soft-gravity/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/soft-gravity/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/soft-gravity/2.aff"}]},{"id":"mirror-drive","title_localized":{"en":"Mirror Drive"},"artist":"infarcsus Originals","bpm":"152","jacket":"media/mirror-drive/cover.webp","audio":"media/mirror-drive/track.ogg","preview_audio":"media/mirror-drive/preview.ogg","audio_seconds":38.895,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/mirror-drive/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/mirror-drive/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/mirror-drive/2.aff"}]},{"id":"half-orbit","title_localized":{"en":"Half Orbit"},"artist":"infarcsus Originals","bpm":"158","jacket":"media/half-orbit/cover.webp","audio":"media/half-orbit/track.ogg","preview_audio":"media/half-orbit/preview.ogg","audio_seconds":37.456,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/half-orbit/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/half-orbit/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/half-orbit/2.aff"}]},{"id":"second-dawn","title_localized":{"en":"Second Dawn"},"artist":"infarcsus Originals","bpm":"166","jacket":"media/second-dawn/cover.webp","audio":"media/second-dawn/track.ogg","preview_audio":"media/second-dawn/preview.ogg","audio_seconds":35.699,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/second-dawn/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/second-dawn/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/second-dawn/2.aff"}]},{"id":"quiet-signal","title_localized":{"en":"Quiet Signal"},"artist":"infarcsus Originals","bpm":"108","jacket":"media/quiet-signal/cover.webp","audio":"media/quiet-signal/track.ogg","preview_audio":"media/quiet-signal/preview.ogg","audio_seconds":54.333,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/quiet-signal/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/quiet-signal/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/quiet-signal/2.aff"}]},{"id":"pearl-index","title_localized":{"en":"Pearl Index"},"artist":"infarcsus Originals","bpm":"118","jacket":"media/pearl-index/cover.webp","audio":"media/pearl-index/track.ogg","preview_audio":"media/pearl-index/preview.ogg","audio_seconds":49.814,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/pearl-index/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/pearl-index/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/pearl-index/2.aff"}]},{"id":"low-comet","title_localized":{"en":"Low Comet"},"artist":"infarcsus Originals","bpm":"126","jacket":"media/low-comet/cover.webp","audio":"media/low-comet/track.ogg","preview_audio":"media/low-comet/preview.ogg","audio_seconds":46.714,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/low-comet/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/low-comet/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/low-comet/2.aff"}]},{"id":"evergreen-wire","title_localized":{"en":"Evergreen Wire"},"artist":"infarcsus Originals","bpm":"134","jacket":"media/evergreen-wire/cover.webp","audio":"media/evergreen-wire/track.ogg","preview_audio":"media/evergreen-wire/preview.ogg","audio_seconds":43.985,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/evergreen-wire/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/evergreen-wire/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/evergreen-wire/2.aff"}]},{"id":"opal-current","title_localized":{"en":"Opal Current"},"artist":"infarcsus Originals","bpm":"142","jacket":"media/opal-current/cover.webp","audio":"media/opal-current/track.ogg","preview_audio":"media/opal-current/preview.ogg","audio_seconds":41.563,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/opal-current/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/opal-current/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/opal-current/2.aff"}]},{"id":"redshift-garden","title_localized":{"en":"Redshift Garden"},"artist":"infarcsus Originals","bpm":"151","jacket":"media/redshift-garden/cover.webp","audio":"media/redshift-garden/track.ogg","preview_audio":"media/redshift-garden/preview.ogg","audio_seconds":39.146,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/redshift-garden/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/redshift-garden/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/redshift-garden/2.aff"}]},{"id":"sunbeam-protocol","title_localized":{"en":"Sunbeam Protocol"},"artist":"infarcsus Originals","bpm":"160","jacket":"media/sunbeam-protocol/cover.webp","audio":"media/sunbeam-protocol/track.ogg","preview_audio":"media/sunbeam-protocol/preview.ogg","audio_seconds":37.0,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/sunbeam-protocol/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/sunbeam-protocol/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/sunbeam-protocol/2.aff"}]},{"id":"terminal-glow","title_localized":{"en":"Terminal Glow"},"artist":"infarcsus Originals","bpm":"172","jacket":"media/terminal-glow/cover.webp","audio":"media/terminal-glow/track.ogg","preview_audio":"media/terminal-glow/preview.ogg","audio_seconds":34.488,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/terminal-glow/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/terminal-glow/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/terminal-glow/2.aff"}]}]};</script>
 <script>(function () {
 'use strict';
 const __defs = {}, __cache = {};
@@ -632,7 +786,7 @@ const FB = {
     g.fillStyle = rgba(light ? T.ink : '#000000', light ? 0.18 : 0.55);
     g.beginPath(); g.moveTo(w * 0.32, 0); g.lineTo(w * 0.5, h * 0.2); g.lineTo(w * 0.68, 0); g.fill();
     // 透视网格
-    g.strokeStyle = rgba(glow, light ? 0.25 : 0.35); g.lineWidth = 2;
+    g.strokeStyle = rgba(glow, light ? 0.19 : 0.22); g.lineWidth = 2;
     const vx = w / 2, vy = h * 0.2;
     for (let i = -12; i <= 12; i++) { g.beginPath(); g.moveTo(vx, vy); g.lineTo(vx + i * w * 0.12, h); g.stroke(); }
     for (let k = 1; k < 14; k++) { const y = vy + (h - vy) * Math.pow(k / 14, 2.2); g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
@@ -1957,10 +2111,10 @@ function mapSong(s, url) {
 // 原始文本缓存一次；不同模式（原版 / 单弧化 / 4K）各自解析一份并缓存
 const textCache = new Map(), chartCache = new Map();
 async function loadChart(song, diff, mode = chartMode()) {
-  const base = song.id + '#' + diff.rc, key = base + '@' + mode;
+  const base = song.id + '#' + (song.localVersion || '') + '/' + diff.rc, key = base + '@' + mode;
   if (chartCache.has(key)) return chartCache.get(key);
   let text = textCache.get(base) || diff.affText;
-  if (!text && diff.affFile) text = await readFileText(diff.affFile);
+  if (!text && song.local) text = (await localMedia(song.id)).charts[diff.rc];
   if (!text && diff.chartUrl) { const r = await fetch(diff.chartUrl); if (!r.ok) throw new Error('谱面缺失 ' + diff.chartUrl); text = await r.text(); }
   textCache.set(base, text);
   let chart = parseAff(text, { name: key });
@@ -1974,20 +2128,20 @@ async function loadChart(song, diff, mode = chartMode()) {
 // 音频缓冲 LRU（整曲 PCM 体积大，只留 2 首）
 const audioCache = new Map(), pendingAudio = new Map();
 async function loadAudio(song) {
-  if (audioCache.has(song.id)) { const b = audioCache.get(song.id); audioCache.delete(song.id); audioCache.set(song.id, b); return b; }
-  if (pendingAudio.has(song.id)) return pendingAudio.get(song.id);
+  if (audioCache.has(song)) { const b = audioCache.get(song); audioCache.delete(song); audioCache.set(song, b); return b; }
+  if (pendingAudio.has(song)) return pendingAudio.get(song);
   const pending = (async () => {
     let buffer;
     if (song.builtin) buffer = await renderDemoTrack(DEMO_BPM, DEMO_BARS);
-    else if (song.audioFile) buffer = await decodeArrayBuffer(await readFileBuffer(song.audioFile));
+    else if (song.local) buffer = await decodeArrayBuffer(await (await localMedia(song.id)).audio.arrayBuffer());
     else if (song.audioUrl) buffer = await decodeUrl(song.audioUrl);
-    audioCache.set(song.id, buffer);
+    audioCache.set(song, buffer);
     while (audioCache.size > 2) audioCache.delete(audioCache.keys().next().value);
     return buffer;
   })();
-  pendingAudio.set(song.id, pending);
+  pendingAudio.set(song, pending);
   try { return await pending; }
-  finally { pendingAudio.delete(song.id); }
+  finally { pendingAudio.delete(song); }
 }
 
 async function loadPreview(song) {
@@ -1995,53 +2149,153 @@ async function loadPreview(song) {
 }
 Object.defineProperty(__exports, "loadPreview", { get: () => loadPreview, enumerable: true });
 
-// ---------- 本地导入（FileReader，不上传服务器）----------
-function readFileText(file) {
-  return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsText(file); });
-}
-function readFileBuffer(file) {
-  return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsArrayBuffer(file); });
+// Local library. Read only small catalog records until a track is selected.
+const localFallback = new Map();
+let localDatabase, localRestore;
+
+function openLocalLibrary() {
+  if (!localDatabase) {
+    localDatabase = new Promise((resolve, reject) => {
+      const request = indexedDB.open('infarcsus-local-library', 1);
+      request.onupgradeneeded = () => {
+        request.result.createObjectStore('catalog', { keyPath: 'id' });
+        request.result.createObjectStore('media');
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+      request.onblocked = () => reject(new Error('本地曲库暂时无法打开'));
+    });
+  }
+  return localDatabase;
 }
 
-/** 把一批文件按文件夹分组成曲目；无文件夹时整批视为一首 */
+async function localRead(store, key) {
+  const db = await openLocalLibrary();
+  return new Promise((resolve, reject) => {
+    const table = db.transaction(store, 'readonly').objectStore(store);
+    const request = key === undefined ? table.getAll() : table.get(key);
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function saveLocalRecords(records) {
+  const db = await openLocalLibrary();
+  await new Promise((resolve, reject) => {
+    const transaction = db.transaction(['catalog', 'media'], 'readwrite');
+    transaction.oncomplete = resolve;
+    transaction.onabort = () => reject(transaction.error || new Error('本地曲库写入失败'));
+    for (const { meta, media } of records) {
+      transaction.objectStore('catalog').put(meta);
+      transaction.objectStore('media').put(media, meta.id);
+    }
+  });
+}
+
+function attachLocalSongs(records) {
+  const replaced = new Set(records.map(song => song.id));
+  for (const song of library.songs) {
+    if (!replaced.has(song.id)) continue;
+    if (song.jacketUrl) URL.revokeObjectURL(song.jacketUrl);
+    for (const cache of [textCache, chartCache]) {
+      for (const key of cache.keys()) if (key.startsWith(song.id + '#')) cache.delete(key);
+    }
+    audioCache.delete(song);
+  }
+  const songs = records.map(({ cover, ...song }) => ({
+    ...song, imported: true, local: true, localVersion: performance.now(), preview: [0, 12000],
+    jacketUrl: cover ? URL.createObjectURL(cover) : null,
+  }));
+  library.songs = [library.songs[0], ...songs, ...library.songs.slice(1).filter(s => !replaced.has(s.id))];
+  return songs;
+}
+
+function restoreLocalSongs() {
+  if (!localRestore) {
+    localRestore = localRead('catalog').then(attachLocalSongs).catch(() => []);
+  }
+  return localRestore;
+}
+
+async function localMedia(id) {
+  const data = localFallback.get(id) || await localRead('media', id);
+  if (!data) throw new Error('本地曲目文件缺失，请重新导入');
+  return data;
+}
+
+async function thumbnail(file) {
+  if (!file) return null;
+  let image;
+  try {
+    image = await createImageBitmap(file);
+    const ratio = Math.min(1, 192 / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.width * ratio));
+    canvas.height = Math.max(1, Math.round(image.height * ratio));
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    return await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .86));
+  } catch {
+    return file.size <= 128000 ? file : null;
+  } finally {
+    image?.close();
+  }
+}
+
+/** Group audio, scores, and cover art by the directory chosen in the browser. */
 async function importFiles(fileList) {
   const groups = new Map();
-  for (const f of fileList) {
-    const rel = f.webkitRelativePath || f.name;
-    const parts = rel.split('/');
-    const folder = parts.length > 1 ? parts[parts.length - 2] : '__single__';
-    if (!groups.has(folder)) groups.set(folder, []);
-    groups.get(folder).push(f);
+  for (const file of fileList) {
+    const parts = (file.webkitRelativePath || file.name).split('/');
+    const key = parts.slice(0, -1).join('/');
+    if (!groups.has(key)) groups.set(key, { name: parts.at(-2), files: [] });
+    groups.get(key).files.push(file);
   }
-  const added = [];
-  for (const [folder, files] of groups) {
-    const audio = files.find((f) => /\.(ogg|mp3|wav)$/i.test(f.name));
-    const affs = files.filter((f) => /\.aff$/i.test(f.name));
-    if (!audio || !affs.length) continue;
-    const img = files.find((f) => /^(base|jacket)[^/]*\.(jpe?g|png)$/i.test(f.name)) || files.find((f) => /\.(jpe?g|png)$/i.test(f.name));
-    let name = folder === '__single__' ? audio.name.replace(/\.[^.]+$/, '') : folder;
-    if (/^(base|audio|song|music)$/i.test(name)) name = '本地曲目 ' + (library.songs.filter((x) => x.imported).length + 1);
-    const diffs = [];
-    for (const a of affs) {
-      const m = a.name.match(/(\d)\.aff$/i);
-      const rc = m ? Math.min(4, parseInt(m[1], 10)) : diffs.length;
-      if (diffs.find((d) => d.rc === rc)) continue;
-      // 预读一遍估算难度（物量 / 秒）
-      const chart = parseAff(await readFileText(a), { name: name + '/' + a.name });
+  const records = [];
+  for (const { name, files } of groups.values()) {
+    const audio = files.find(file => /\.(ogg|mp3|wav)$/i.test(file.name));
+    const scores = files.filter(file => /\.aff$/i.test(file.name));
+    if (!audio || scores.length === 0) continue;
+    const cover = files.find(file => /^(jacket|base).*\.(jpe?g|png|webp)$/i.test(file.name))
+      || files.find(file => /\.(jpe?g|png|webp)$/i.test(file.name));
+    const title = name || audio.name.replace(/\.[^.]+$/, '');
+    const id = 'local:' + encodeURIComponent(title) + ':' + audio.size;
+    if (records.some(record => record.meta.id === id)) continue;
+    const difficulties = [], charts = {};
+    for (const score of scores) {
+      const number = score.name.match(/(\d)\.aff$/i);
+      const rc = number ? Number(number[1]) : [0,1,2,3,4].find(level => charts[level] === undefined);
+      if (rc === undefined || rc > 4 || charts[rc] !== undefined) continue;
+      const text = await score.text();
+      if (!text.includes('timing(')) continue;
+      const chart = parseAff(text, { name: title + '/' + score.name });
+      if (!chart.totalCombo) continue;
       const nps = chart.totalCombo / Math.max(1, chart.endTime / 1000);
-      diffs.push({ rc, rating: Math.max(1, Math.min(12, Math.round(nps * 1.4))), plus: false, designer: 'Local', affFile: a });
+      difficulties.push({ rc, rating: Math.max(1, Math.min(12, Math.round(nps * 1.4))), plus: false, designer: 'Local' });
+      charts[rc] = text;
     }
-    diffs.sort((a, b) => a.rc - b.rc);
-    const song = {
-      id: 'local_' + name + '_' + Date.now(), imported: true, title: name, artist: '本地导入', bpm: '—',
-      bgUrl: null, jacketUrl: img ? URL.createObjectURL(img) : null, audioUrl: null, audioFile: audio,
-      preview: [30000, 45000], difficulties: diffs,
-    };
-    library.songs.splice(1, 0, song);
-    added.push(song);
+    if (!difficulties.length) continue;
+    difficulties.sort((a,b) => a.rc-b.rc);
+    const first = charts[difficulties[0].rc].match(/timing\([^,]+,\s*([0-9.]+)/);
+    records.push({
+      meta: { id, title, artist: '本地曲库', bpm: first?.[1] || '', cover: await thumbnail(cover), difficulties },
+      media: { audio, charts },
+    });
   }
-  return added;
+  if (!records.length) return { added: [], saved: false };
+  let saved = false;
+  try {
+    await saveLocalRecords(records);
+    saved = true;
+    for (const record of records) localFallback.delete(record.meta.id);
+  } catch (error) {
+    console.warn('[library] 曲包只保留在本次页面会话', error.message);
+    for (const record of records) localFallback.set(record.meta.id, record.media);
+  }
+  return { added: attachLocalSongs(records.map(record => record.meta)), saved };
 }
+
+Object.defineProperty(__exports, 'restoreLocalSongs', { get: () => restoreLocalSongs, enumerable: true });
+
 
 Object.defineProperty(__exports, "library", { get: () => library, enumerable: true });
 Object.defineProperty(__exports, "loadLibrary", { get: () => loadLibrary, enumerable: true });
@@ -2351,7 +2605,7 @@ function drawDiagram(c, t) {
   g.fillStyle = rgba(T.arcBlue, 0.6 + 0.4 * Math.sin(t * 6));
   g.beginPath(); g.moveTo(mx, my); g.ellipse(mx, my + mh / 2, mw / 2, mh / 2, 0, Math.PI, Math.PI * 1.5); g.lineTo(mx, my + mh * 0.4); g.closePath(); g.fill();
   g.fillStyle = T.selectHi; g.font = `500 ${Math.round(h * 0.06)}px ${T.fontUi}`; g.textAlign = 'left';
-  g.fillText('右手鼠标 · 按住牵引 Arc / 点击 ArcTap', R.x, h * 0.96);
+  g.fillText('右手鼠标 · 拖动音弧 / 点击天键', R.x, h * 0.96);
 }
 
 Object.defineProperty(__exports, "enter", { get: () => enter, enumerable: true });
@@ -2364,13 +2618,12 @@ __def("src/ui/select.js", function (__exports, __req) {
 const { $, go, openSettings, toast } = __req("src/ui/common.js");
 const { cssUrl, loadImageUrl, getImage } = __req("src/core/loader.js");
 const { playSfx, playPreview, stopPreview, unlockAudio } = __req("src/core/audio.js");
-const { library, loadPreview, loadChart, importFiles } = __req("src/game/library.js");
+const { library, loadPreview, loadChart, importFiles, restoreLocalSongs } = __req("src/game/library.js");
 const { DIFF_NAMES, DIFF_SHORT, diffColor } = __req("src/theme/tokens.js");
 const { FB } = __req("src/render/fallbackArt.js");
 const { settings, saveSettings } = __req("src/core/settings.js");
 
 // 难度按钮贴图中菱形中心的横向比例（实测 difficulty_selector_{0..4}.png）
-const DIAMOND_X = [0.645, 0.5, 0.5, 0.5, 0.52];
 let root, idx = 0, rc = 2, onKey = null, previewTimer = 0, previewRevision = 0;
 const jacketCache = new Map();
 
@@ -2389,10 +2642,10 @@ function pickDiff(song, want) {
 }
 
 async function enter(params = {}) {
+  await restoreLocalSongs();
   root = $('#select');
   $('.bg', root).style.backgroundImage = cssUrl('bg.select');
   $('.jacketwrap .back', root).style.backgroundImage = cssUrl('ui.jacketBack');
-  $('.start i', root).style.backgroundImage = cssUrl('ui.start');
   $('#autoplay').checked = false;
   $('#relaxed').checked = settings.relaxed;
   if (params.focus) idx = Math.max(0, library.songs.findIndex((s) => s.id === params.focus));
@@ -2403,6 +2656,10 @@ async function enter(params = {}) {
   await select(idx, false);
 
   root.onclick = async (e) => {
+    if (e.target.closest('[data-act="import"]')) {
+      (e.shiftKey ? $('#importInput') : $('#importDir')).click();
+      return;
+    }
     await unlockAudio();
     const cell = e.target.closest('.cell');
     if (cell) { select(+cell.dataset.i); return; }
@@ -2416,19 +2673,23 @@ async function enter(params = {}) {
     if (act === 'back') { playSfx('sfx.cancel', 0.6); go('title'); }
     if (act === 'play') startPlay();
     if (act === 'settings') { playSfx('sfx.click', 0.6); openSettings(() => { $('#relaxed').checked = settings.relaxed; syncModeButtons(); renderDetail(library.songs[idx]); }); }
-    if (act === 'import') { playSfx('sfx.click', 0.6); e.shiftKey ? $('#importDir').click() : $('#importInput').click(); }
   };
   $('#relaxed').onchange = (e) => { settings.relaxed = e.target.checked; saveSettings(); };
   syncModeButtons();
   const onFiles = async (e) => {
     const files = [...e.target.files]; e.target.value = '';
-    if (!files.length) return;
+    const button = $('#select [data-act="import"]');
+    if (!files.length || button.disabled) return;
+    button.disabled = true;
+    toast('正在整理本地曲包…');
     try {
-      const added = await importFiles(files);
-      if (!added.length) { toast('未识别到曲包：需要至少 1 个 .ogg/.mp3 + 1 个 .aff'); return; }
-      toast(`已导入 ${added.length} 首：${added.map((s) => s.title).join('、')}`);
-      renderList(); select(1);
+      const { added, saved } = await importFiles(files);
+      if (!added.length) { toast('未识别到曲包：每首需要音频和 AFF 谱面'); return; }
+      toast(`已导入 ${added.length} 首 · ${saved ? '已保存在当前浏览器' : '仅本次页面可用'}`);
+      for (const song of added) jacketCache.delete(song.id);
+      if (root.classList.contains('active')) { renderList(); select(1); }
     } catch (err) { toast('导入失败：' + err.message); }
+    finally { button.disabled = false; }
   };
   $('#importInput').onchange = onFiles; $('#importDir').onchange = onFiles;
 
@@ -2479,8 +2740,7 @@ function renderList() {
     const el = document.createElement('div');
     el.className = 'cell' + (i === idx ? ' sel' : '');
     el.dataset.i = i;
-    el.style.setProperty('--cell-img', cssUrl(i === idx ? 'ui.cell.selected' : 'ui.cell'));
-    el.style.setProperty('--corner-img', cssUrl('ui.corner.' + (d ? d.rc : 0)));
+    el.style.setProperty('--difficulty-accent', diffColor(d?.rc ?? 0));
     el.innerHTML = `<div class="plate"></div>
       <div class="corner">${d ? d.rating : '-'}${d && d.plus ? '<small>+</small>' : ''}</div>
       <div class="thumb"></div>
@@ -2500,7 +2760,6 @@ async function select(i, sound = true) {
   const cells = root.querySelectorAll('.cell');
   cells.forEach((c, k) => {
     c.classList.toggle('sel', k === idx);
-    c.style.setProperty('--cell-img', cssUrl(k === idx ? 'ui.cell.selected' : 'ui.cell'));
     // 卡片随距离向左缩进 —— 形成弧形转盘感
     c.style.setProperty('--off', String(k === idx ? 36 : -Math.min(60, Math.abs(k - idx) * 8)));
   });
@@ -2529,8 +2788,8 @@ async function renderDetail(song) {
   $('.info .t', root).textContent = song.title;
   $('.info .a', root).textContent = song.artist;
   const kv = $('.info .kv', root);
-  kv.innerHTML = `<span>BPM<b>${song.bpm || '—'}</b></span><span>谱师<b></b></span><span>物量<b class="nc">…</b></span>${song.seconds ? `<span>时长<b>${Math.floor(song.seconds / 60)}:${String(Math.round(song.seconds % 60)).padStart(2, '0')}</b></span>` : ''}`;
-  kv.querySelectorAll('b')[1].textContent = d ? d.designer : '—';
+  kv.innerHTML = `<span>BPM<b>${song.bpm || '—'}</b></span>${d?.designer ? '<span>谱师<b class="designer"></b></span>' : ''}<span>物量<b class="nc">…</b></span>${song.seconds ? `<span>时长<b>${Math.floor(song.seconds / 60)}:${String(Math.round(song.seconds % 60)).padStart(2, '0')}</b></span>` : ''}`;
+  if (d?.designer) $('.designer', kv).textContent = d.designer;
   if (d) loadChart(song, d).then((c) => {
     if (library.songs[idx] !== song) return;
     const nc = $('.nc', kv);
@@ -2550,19 +2809,14 @@ async function renderDetail(song) {
     b.dataset.rc = r;
     b.disabled = !dd;
     b.style.setProperty('--c', diffColor(r));
-    const key = `ui.diff.${r}${d && dd === d ? '.sel' : ''}`;
-    const im = getImage(key);
-    b.style.backgroundImage = cssUrl(key);
-    b.style.width = Math.round(74 * im.width / im.height) + 'px';
-    b.style.setProperty('--dx', DIAMOND_X[r] * 100 + '%');
-    // 贴图自带 PAST/PRESENT… 字样；程序化占位时才补文字
-    b.innerHTML = `${im.__fallback ? `<span class="n">${DIFF_NAMES[r]}</span>` : ''}<span class="r">${ratingText(dd)}</span>`;
+    b.setAttribute('aria-pressed', String(Boolean(dd && dd === d)));
+    b.innerHTML = `<span class="n">${DIFF_NAMES[r]}</span><span class="r">${ratingText(dd)}</span>`;
     b.title = DIFF_SHORT[r];
     box.appendChild(b);
   }
   // 列表角标同步当前难度
   const cell = root.querySelectorAll('.cell')[idx];
-  if (cell && d) { cell.style.setProperty('--corner-img', cssUrl('ui.corner.' + d.rc)); $('.corner', cell).innerHTML = `${d.rating}${d.plus ? '<small>+</small>' : ''}`; }
+  if (cell && d) { cell.style.setProperty('--difficulty-accent', diffColor(d.rc)); $('.corner', cell).innerHTML = `${d.rating}${d.plus ? '<small>+</small>' : ''}`; }
 }
 
 async function startPlay() {
@@ -2972,7 +3226,7 @@ function createStageRenderer(canvas) {
     }
     // 地面判定线（track_critical_line 1×27 横向拉伸）
     project(-2, 0, 0, tmp); project(2, 0, 0, tmp2);
-    const crit = getImage('track.critical'), ch = 27 * stage.fxScale * 0.9;
+    const crit = getImage('track.critical'), ch = Math.max(2, 15 * stage.fxScale);
     g.globalCompositeOperation = 'lighter';
     g.drawImage(crit, tmp.x - 6, stage.judgeY - ch / 2, tmp2.x - tmp.x + 12, ch);
     g.drawImage(crit, tmp.x - 6, stage.judgeY - ch / 2, tmp2.x - tmp.x + 12, ch);
@@ -2981,7 +3235,7 @@ function createStageRenderer(canvas) {
     g.globalCompositeOperation = 'lighter';
     // 天空判定线（air_input 1×51）—— x 范围 [-0.5, 1.5]，即与轨道同宽
     project(arcX(-0.5), arcY(1), 0, tmp); project(arcX(1.5), arcY(1), 0, tmp2);
-    const air = getImage('track.air'), ah = 51 * stage.fxScale * 0.8;
+    const air = getImage('track.air'), ah = Math.max(2, 11 * stage.fxScale);
     g.drawImage(air, tmp.x, tmp.y - ah / 2, tmp2.x - tmp.x, ah);
     g.globalCompositeOperation = 'source-over';
     const lbl = getImage('track.skylabel');

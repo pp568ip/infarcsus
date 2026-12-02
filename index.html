@@ -2917,11 +2917,12 @@ function updateAndDrawFx(g, dt, earlyLateLabels) {
     if (j.t > 0.42) { j.alive = false; continue; }
     const img = getImage('judge.' + j.kind);
     const pop = j.t < 0.06 ? 0.8 + j.t / 0.06 * 0.35 : 1.15 - Math.min(0.15, (j.t - 0.06) * 1.2);
-    const w = img.width * j.scale * pop, hgt = img.height * j.scale * pop;
+    const labelScale = j.scale * (j.kind === 'lost' ? 1 : 0.65);
+    const w = img.width * labelScale * pop, hgt = img.height * labelScale * pop;
     g.globalAlpha = j.t > 0.3 ? (0.42 - j.t) / 0.12 : 1;
     g.drawImage(img, j.x - w / 2, j.y - hgt / 2 - j.t * 30 * j.scale, w, hgt);
     if (j.early && j.kind === 'far' && earlyLateLabels) {
-      g.font = `600 ${Math.round(16 * j.scale * 1.6)}px ${earlyLateLabels.font}`;
+      g.font = `600 ${Math.round(16 * labelScale * 1.6)}px ${earlyLateLabels.font}`;
       g.textAlign = 'center';
       g.fillStyle = j.early < 0 ? earlyLateLabels.early : earlyLateLabels.late;
       g.fillText(j.early < 0 ? 'EARLY' : 'LATE', j.x, j.y + hgt * 0.42 - j.t * 30 * j.scale);

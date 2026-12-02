@@ -547,6 +547,24 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   #title .bg, #title .press, #select .jacketwrap .jk { animation: none; }
 }
 
+
+#select .chk { clip-path: none; white-space: nowrap; }
+#select .empty-library { display: none; }
+#select.library-empty .list, #select.library-empty .detail, #select.library-empty .hint { display: none; }
+#select.library-empty .empty-library {
+  position: absolute; inset: 78px 8vw 7vh; display: grid; place-content: center;
+  justify-items: center; align-content: center; overflow: auto;
+  padding: 16px; gap: 12px; text-align: center;
+}
+#select .empty-library h2 { margin: 0; font-size: clamp(21px,4vw,36px); font-weight: 500; }
+#select .empty-library p { margin: 0; max-width: 450px; line-height: 1.55; color: var(--ink-soft); }
+@media (max-height: 420px) {
+  #select.library-empty .empty-library { inset-block: 56px 4vh; gap: 7px; }
+  #select .detail { gap: 4px; }
+  #select .jacketwrap { width: min(32%, 14vh, 84px); }
+  #select .start { --h: 36px; height: 36px; }
+}
+
 </style>
 </head>
 <body>
@@ -566,7 +584,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
         <div class="desc">用 A、S、D、F 打地面节拍，按住鼠标左键跟随音弧。纯 4K 模式只用键盘。</div>
         <div class="actions">
           <button class="btn cut accent" data-act="start">开始游戏 START</button>
-          <button class="btn cut ghost" data-act="tutorial">教学曲</button>
           <button class="btn cut ghost" data-act="settings">设置</button>
         </div>
       </div>
@@ -588,6 +605,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
         <button class="btn cut light" data-act="settings">设置</button>
         <input type="file" id="importInput" multiple accept=".ogg,.mp3,.wav,.aff,.jpg,.jpeg,.png,.json" hidden />
         <input type="file" id="importDir" webkitdirectory multiple hidden />
+      </div>
+      <div class="empty-library">
+        <h2>导入本地曲包</h2>
+        <p>先解压曲包，再选择含有曲目子文件夹的目录。</p>
+        <button class="btn cut accent" data-act="import">选择曲包文件夹</button>
       </div>
       <div class="list"></div>
       <div class="detail">
@@ -677,7 +699,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
   
 
-<script>window.__SL_INLINE = {"registry":{},"songs":[{"id":"afterimage","title_localized":{"en":"Afterimage"},"artist":"infarcsus Originals","bpm":"106","jacket":"media/afterimage/cover.webp","audio":"media/afterimage/track.ogg","preview_audio":"media/afterimage/preview.ogg","audio_seconds":55.34,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/afterimage/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/afterimage/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/afterimage/2.aff"}]},{"id":"glass-tide","title_localized":{"en":"Glass Tide"},"artist":"infarcsus Originals","bpm":"114","jacket":"media/glass-tide/cover.webp","audio":"media/glass-tide/track.ogg","preview_audio":"media/glass-tide/preview.ogg","audio_seconds":51.526,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/glass-tide/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/glass-tide/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/glass-tide/2.aff"}]},{"id":"velvet-circuit","title_localized":{"en":"Velvet Circuit"},"artist":"infarcsus Originals","bpm":"119","jacket":"media/velvet-circuit/cover.webp","audio":"media/velvet-circuit/track.ogg","preview_audio":"media/velvet-circuit/preview.ogg","audio_seconds":49.403,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/velvet-circuit/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/velvet-circuit/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/velvet-circuit/2.aff"}]},{"id":"blue-shift","title_localized":{"en":"Blue Shift"},"artist":"infarcsus Originals","bpm":"124","jacket":"media/blue-shift/cover.webp","audio":"media/blue-shift/track.ogg","preview_audio":"media/blue-shift/preview.ogg","audio_seconds":47.452,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/blue-shift/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/blue-shift/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/blue-shift/2.aff"}]},{"id":"paper-satellite","title_localized":{"en":"Paper Satellite"},"artist":"infarcsus Originals","bpm":"128","jacket":"media/paper-satellite/cover.webp","audio":"media/paper-satellite/track.ogg","preview_audio":"media/paper-satellite/preview.ogg","audio_seconds":46.0,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/paper-satellite/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/paper-satellite/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/paper-satellite/2.aff"}]},{"id":"night-relay","title_localized":{"en":"Night Relay"},"artist":"infarcsus Originals","bpm":"132","jacket":"media/night-relay/cover.webp","audio":"media/night-relay/track.ogg","preview_audio":"media/night-relay/preview.ogg","audio_seconds":44.636,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/night-relay/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/night-relay/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/night-relay/2.aff"}]},{"id":"copper-rain","title_localized":{"en":"Copper Rain"},"artist":"infarcsus Originals","bpm":"136","jacket":"media/copper-rain/cover.webp","audio":"media/copper-rain/track.ogg","preview_audio":"media/copper-rain/preview.ogg","audio_seconds":43.353,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/copper-rain/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/copper-rain/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/copper-rain/2.aff"}]},{"id":"parallel-light","title_localized":{"en":"Parallel Light"},"artist":"infarcsus Originals","bpm":"140","jacket":"media/parallel-light/cover.webp","audio":"media/parallel-light/track.ogg","preview_audio":"media/parallel-light/preview.ogg","audio_seconds":42.143,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/parallel-light/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/parallel-light/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/parallel-light/2.aff"}]},{"id":"soft-gravity","title_localized":{"en":"Soft Gravity"},"artist":"infarcsus Originals","bpm":"146","jacket":"media/soft-gravity/cover.webp","audio":"media/soft-gravity/track.ogg","preview_audio":"media/soft-gravity/preview.ogg","audio_seconds":40.452,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/soft-gravity/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/soft-gravity/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/soft-gravity/2.aff"}]},{"id":"mirror-drive","title_localized":{"en":"Mirror Drive"},"artist":"infarcsus Originals","bpm":"152","jacket":"media/mirror-drive/cover.webp","audio":"media/mirror-drive/track.ogg","preview_audio":"media/mirror-drive/preview.ogg","audio_seconds":38.895,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/mirror-drive/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/mirror-drive/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/mirror-drive/2.aff"}]},{"id":"half-orbit","title_localized":{"en":"Half Orbit"},"artist":"infarcsus Originals","bpm":"158","jacket":"media/half-orbit/cover.webp","audio":"media/half-orbit/track.ogg","preview_audio":"media/half-orbit/preview.ogg","audio_seconds":37.456,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/half-orbit/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/half-orbit/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/half-orbit/2.aff"}]},{"id":"second-dawn","title_localized":{"en":"Second Dawn"},"artist":"infarcsus Originals","bpm":"166","jacket":"media/second-dawn/cover.webp","audio":"media/second-dawn/track.ogg","preview_audio":"media/second-dawn/preview.ogg","audio_seconds":35.699,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/second-dawn/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/second-dawn/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/second-dawn/2.aff"}]},{"id":"quiet-signal","title_localized":{"en":"Quiet Signal"},"artist":"infarcsus Originals","bpm":"108","jacket":"media/quiet-signal/cover.webp","audio":"media/quiet-signal/track.ogg","preview_audio":"media/quiet-signal/preview.ogg","audio_seconds":54.333,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/quiet-signal/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/quiet-signal/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/quiet-signal/2.aff"}]},{"id":"pearl-index","title_localized":{"en":"Pearl Index"},"artist":"infarcsus Originals","bpm":"118","jacket":"media/pearl-index/cover.webp","audio":"media/pearl-index/track.ogg","preview_audio":"media/pearl-index/preview.ogg","audio_seconds":49.814,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/pearl-index/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/pearl-index/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/pearl-index/2.aff"}]},{"id":"low-comet","title_localized":{"en":"Low Comet"},"artist":"infarcsus Originals","bpm":"126","jacket":"media/low-comet/cover.webp","audio":"media/low-comet/track.ogg","preview_audio":"media/low-comet/preview.ogg","audio_seconds":46.714,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/low-comet/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/low-comet/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/low-comet/2.aff"}]},{"id":"evergreen-wire","title_localized":{"en":"Evergreen Wire"},"artist":"infarcsus Originals","bpm":"134","jacket":"media/evergreen-wire/cover.webp","audio":"media/evergreen-wire/track.ogg","preview_audio":"media/evergreen-wire/preview.ogg","audio_seconds":43.985,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/evergreen-wire/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/evergreen-wire/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/evergreen-wire/2.aff"}]},{"id":"opal-current","title_localized":{"en":"Opal Current"},"artist":"infarcsus Originals","bpm":"142","jacket":"media/opal-current/cover.webp","audio":"media/opal-current/track.ogg","preview_audio":"media/opal-current/preview.ogg","audio_seconds":41.563,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":2,"chart_path":"media/opal-current/0.aff"},{"ratingClass":1,"rating":5,"chart_path":"media/opal-current/1.aff"},{"ratingClass":2,"rating":8,"chart_path":"media/opal-current/2.aff"}]},{"id":"redshift-garden","title_localized":{"en":"Redshift Garden"},"artist":"infarcsus Originals","bpm":"151","jacket":"media/redshift-garden/cover.webp","audio":"media/redshift-garden/track.ogg","preview_audio":"media/redshift-garden/preview.ogg","audio_seconds":39.146,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/redshift-garden/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/redshift-garden/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/redshift-garden/2.aff"}]},{"id":"sunbeam-protocol","title_localized":{"en":"Sunbeam Protocol"},"artist":"infarcsus Originals","bpm":"160","jacket":"media/sunbeam-protocol/cover.webp","audio":"media/sunbeam-protocol/track.ogg","preview_audio":"media/sunbeam-protocol/preview.ogg","audio_seconds":37.0,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/sunbeam-protocol/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/sunbeam-protocol/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/sunbeam-protocol/2.aff"}]},{"id":"terminal-glow","title_localized":{"en":"Terminal Glow"},"artist":"infarcsus Originals","bpm":"172","jacket":"media/terminal-glow/cover.webp","audio":"media/terminal-glow/track.ogg","preview_audio":"media/terminal-glow/preview.ogg","audio_seconds":34.488,"audioPreview":0,"audioPreviewEnd":9000,"difficulties":[{"ratingClass":0,"rating":3,"chart_path":"media/terminal-glow/0.aff"},{"ratingClass":1,"rating":6,"chart_path":"media/terminal-glow/1.aff"},{"ratingClass":2,"rating":9,"chart_path":"media/terminal-glow/2.aff"}]}]};</script>
+<script>window.__SL_INLINE = {"registry":{},"songs":[]};</script>
 <script>(function () {
 'use strict';
 const __defs = {}, __cache = {};
@@ -1458,56 +1480,6 @@ function arcTone(active, y01 = 0.5, x01 = 0.5, broken = false) {
 
 // ---------- 内置演示曲（零素材也能玩）----------
 // 用 OfflineAudioContext 现场合成一段 BPM 精确的电子乐：底鼓 / 军鼓 / 贝斯 / 琶音。
-async function renderDemoTrack(bpm, bars) {
-  const beat = 60 / bpm, dur = bars * 4 * beat + 2;
-  const sr = 44100;
-  const off = new OfflineAudioContext(2, Math.ceil(sr * dur), sr);
-  const out = off.createGain(); out.gain.value = 0.7; out.connect(off.destination);
-  const noise = off.createBuffer(1, sr, sr); const nd = noise.getChannelData(0);
-  for (let i = 0; i < sr; i++) nd[i] = Math.random() * 2 - 1;
-  const scale = [0, 3, 7, 10, 12, 15, 19, 22];
-  const roots = [45, 41, 48, 43]; // A F C G
-  for (let bar = 0; bar < bars; bar++) {
-    const root = roots[bar % 4];
-    for (let b = 0; b < 4; b++) {
-      const t = (bar * 4 + b) * beat;
-      // 底鼓
-      const o = off.createOscillator(), g = off.createGain();
-      o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.15);
-      g.gain.setValueAtTime(1, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
-      o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.32);
-      // 军鼓（2、4 拍）
-      if (b % 2 === 1 && bar >= 2) {
-        const n = off.createBufferSource(); n.buffer = noise; const ng = off.createGain(); const hp = off.createBiquadFilter();
-        hp.type = 'highpass'; hp.frequency.value = 1500;
-        ng.gain.setValueAtTime(0.5, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-        n.connect(hp); hp.connect(ng); ng.connect(out); n.start(t); n.stop(t + 0.2);
-      }
-      // 贝斯（反拍）
-      const bo = off.createOscillator(), bg = off.createGain(); bo.type = 'sawtooth';
-      const lp = off.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500;
-      bo.frequency.value = 440 * Math.pow(2, (root - 12 - 69) / 12);
-      bg.gain.setValueAtTime(0.0001, t + beat / 2); bg.gain.linearRampToValueAtTime(0.22, t + beat / 2 + 0.01);
-      bg.gain.exponentialRampToValueAtTime(0.001, t + beat * 0.95);
-      bo.connect(lp); lp.connect(bg); bg.connect(out); bo.start(t + beat / 2); bo.stop(t + beat);
-      // 琶音（16 分，后半段开启）
-      if (bar >= 4) for (let s = 0; s < 4; s++) {
-        const ts = t + s * beat / 4, ao = off.createOscillator(), ag = off.createGain(); ao.type = 'square';
-        const note = root + 12 + scale[(bar * 4 + b * 4 + s) % scale.length];
-        ao.frequency.value = 440 * Math.pow(2, (note - 69) / 12);
-        ag.gain.setValueAtTime(0.06, ts); ag.gain.exponentialRampToValueAtTime(0.001, ts + beat / 4 * 0.9);
-        ao.connect(ag); ag.connect(out); ao.start(ts); ao.stop(ts + beat / 4);
-      }
-    }
-    // 长铺底
-    const pad = off.createOscillator(), pg = off.createGain(); pad.type = 'triangle';
-    pad.frequency.value = 440 * Math.pow(2, (root + 12 - 69) / 12);
-    const t0 = bar * 4 * beat; pg.gain.setValueAtTime(0.0001, t0); pg.gain.linearRampToValueAtTime(0.08, t0 + 0.3); pg.gain.linearRampToValueAtTime(0.0001, t0 + 4 * beat);
-    pad.connect(pg); pg.connect(out); pad.start(t0); pad.stop(t0 + 4 * beat);
-  }
-  return off.startRendering();
-}
-
 Object.defineProperty(__exports, "ctx", { get: () => ctx, enumerable: true });
 Object.defineProperty(__exports, "applyVolumes", { get: () => applyVolumes, enumerable: true });
 Object.defineProperty(__exports, "unlockAudio", { get: () => unlockAudio, enumerable: true });
@@ -1521,7 +1493,6 @@ Object.defineProperty(__exports, "playPreview", { get: () => playPreview, enumer
 Object.defineProperty(__exports, "stopPreview", { get: () => stopPreview, enumerable: true });
 Object.defineProperty(__exports, "arcToneInit", { get: () => arcToneInit, enumerable: true });
 Object.defineProperty(__exports, "arcTone", { get: () => arcTone, enumerable: true });
-Object.defineProperty(__exports, "renderDemoTrack", { get: () => renderDemoTrack, enumerable: true });
 });
 // ---- src/core/input.js ----
 __def("src/core/input.js", function (__exports, __req) {
@@ -1609,65 +1580,6 @@ function setGameInput(on) {
 Object.defineProperty(__exports, "input", { get: () => input, enumerable: true });
 Object.defineProperty(__exports, "bindInput", { get: () => bindInput, enumerable: true });
 Object.defineProperty(__exports, "setGameInput", { get: () => setGameInput, enumerable: true });
-});
-// ---- src/chart/demoChart.js ----
-__def("src/chart/demoChart.js", function (__exports, __req) {
-'use strict';
-// 内置教学曲「Spatial Link Tutorial」：音乐由 audio.renderDemoTrack 现场合成，
-// 谱面以 AFF 文本生成后走同一个解析器——零素材时也能完整演示四段流程。
-const DEMO_BPM = 128;
-const DEMO_BARS = 20;
-
-function buildDemoAff() {
-  const beat = 60000 / DEMO_BPM, bar = beat * 4;
-  const L = ['AudioOffset:0', '-', `timing(0,${DEMO_BPM.toFixed(2)},4.00);`];
-  const T = (b, q = 0) => Math.round(b * bar + q * beat);
-  // 第 1–2 小节：左手热身 —— 四轨顺序 Tap
-  for (let b = 1; b < 3; b++) for (let q = 0; q < 4; q++) L.push(`(${T(b, q)},${(q % 4) + 1});`);
-  // 第 3–4 小节：Hold + 交替
-  L.push(`hold(${T(3)},${T(3, 2)},1);`, `(${T(3, 2)},3);`, `(${T(3, 3)},4);`);
-  L.push(`hold(${T(4)},${T(4, 2)},4);`, `(${T(4, 2)},2);`, `(${T(4, 3)},1);`);
-  // 第 5–8 小节：右手登场 —— 单条蓝弧大幅横扫 + 天空音符
-  L.push(`arc(${T(5)},${T(6)},0.00,1.00,si,0.20,1.00,0,none,false);`);
-  L.push(`arc(${T(6)},${T(7)},1.00,0.00,so,1.00,0.40,0,none,false);`);
-  L.push(`arc(${T(7)},${T(7, 2)},0.00,0.50,b,0.40,1.00,0,none,false);`);
-  L.push(`arc(${T(7, 2)},${T(8)},0.50,1.00,s,1.00,1.00,0,none,true)[arctap(${T(7, 2)}),arctap(${T(7, 3)}),arctap(${T(8)})];`);
-  for (let q = 0; q < 4; q++) L.push(`(${T(5, q)},${q < 2 ? 1 : 4});`);
-  // 第 9–12 小节：左右手协同 —— 红弧 + 地键
-  L.push(`arc(${T(9)},${T(11)},1.00,0.00,sisi,0.00,1.00,1,none,false);`);
-  L.push(`arc(${T(11)},${T(12)},0.00,0.50,siso,1.00,0.50,1,none,false);`);
-  for (let b = 9; b < 12; b++) for (let q = 0; q < 4; q += 1) L.push(`(${T(b, q)},${[2, 3, 2, 4][q]});`);
-  L.push(`arc(${T(12)},${T(12, 3)},0.25,0.75,s,0.70,0.70,0,none,true)[arctap(${T(12)}),arctap(${T(12, 1)}),arctap(${T(12, 2)}),arctap(${T(12, 3)})];`);
-  // 第 13–16 小节：双弧（另一条由 Echo 辅助）+ Hold
-  L.push(`arc(${T(13)},${T(15)},0.00,0.25,s,1.00,0.00,0,none,false);`);
-  L.push(`arc(${T(13)},${T(15)},1.00,0.75,s,1.00,0.00,1,none,false);`);
-  L.push(`hold(${T(13)},${T(14)},2);`, `hold(${T(14)},${T(15)},3);`);
-  L.push(`arc(${T(15)},${T(16)},0.25,1.25,b,0.00,1.00,0,none,false);`);
-  // 第 17–19 小节：终曲 —— 弧上打天空音符 + 地键收尾
-  L.push(`arc(${T(17)},${T(18)},-0.25,1.25,s,0.30,1.00,1,none,false);`);
-  L.push(`arc(${T(18)},${T(19)},1.25,0.50,so,1.00,0.60,1,none,true)[arctap(${T(18)}),arctap(${T(18, 2)}),arctap(${T(19)})];`);
-  for (let q = 0; q < 4; q++) L.push(`(${T(19, q)},${q + 1});`, `(${T(19, q)},${4 - q});`);
-  return L.join('\n');
-}
-
-const DEMO_SONG = {
-  id: '__demo__',
-  builtin: true,
-  title: 'Spatial Link Tutorial',
-  artist: 'Procedural Synth',
-  bpm: String(DEMO_BPM),
-  bg: null,
-  jacket: null,
-  audio: null,
-  audioPreview: 0,
-  audioPreviewEnd: 12000,
-  difficulties: [{ ratingClass: 0, rating: 1, chartDesigner: 'Spatial Link', aff: null }],
-};
-
-Object.defineProperty(__exports, "DEMO_BPM", { get: () => DEMO_BPM, enumerable: true });
-Object.defineProperty(__exports, "DEMO_BARS", { get: () => DEMO_BARS, enumerable: true });
-Object.defineProperty(__exports, "buildDemoAff", { get: () => buildDemoAff, enumerable: true });
-Object.defineProperty(__exports, "DEMO_SONG", { get: () => DEMO_SONG, enumerable: true });
 });
 // ---- src/chart/affParser.js ----
 __def("src/chart/affParser.js", function (__exports, __req) {
@@ -2045,46 +1957,22 @@ Object.defineProperty(__exports, "fourK", { get: () => fourK, enumerable: true }
 // ---- src/game/library.js ----
 __def("src/game/library.js", function (__exports, __req) {
 'use strict';
-// 曲库：songlist.fragment.json（素材包）+ 内置教学曲 + 本地导入曲包。
+// 曲库：内置条目及浏览器本地导入曲包。
 // 统一的 Song 结构：
 //   { id, title, artist, bpm, bgUrl, jacketUrl, audioUrl, audioFile, preview:[s,e],
 //     difficulties: [{ rc, rating, plus, designer, chartUrl | affText | affFile }], builtin?, imported? }
-const { fetchJSON, STANDALONE } = __req("src/core/loader.js");
-const { DEMO_SONG, buildDemoAff, DEMO_BPM, DEMO_BARS } = __req("src/chart/demoChart.js");
 const { parseAff } = __req("src/chart/affParser.js");
 const { singleArc, fourK } = __req("src/chart/chartTransform.js");
 const { chartMode } = __req("src/core/settings.js");
-const { decodeUrl, decodeArrayBuffer, renderDemoTrack } = __req("src/core/audio.js");
+const { decodeUrl, decodeArrayBuffer } = __req("src/core/audio.js");
 
-const A = (p) => (p ? 'assets/' + p : null);
-const library = { songs: [], source: 'demo' };
+const library = { songs: [] };
 
 async function loadLibrary() {
-  const songs = [];
-  songs.push({
-    id: DEMO_SONG.id, builtin: true, title: DEMO_SONG.title, artist: DEMO_SONG.artist, bpm: DEMO_SONG.bpm,
-    bgUrl: null, jacketUrl: null, audioUrl: null, preview: [0, 12000],
-    difficulties: [{ rc: 0, rating: 1, plus: false, designer: 'Spatial Link', affText: buildDemoAff() }],
-  });
-  // 单文件版：曲目由 build_standalone.py 内联（音频 / 曲绘为 data URL，谱面为文本）
-  if (STANDALONE && window.__SL_INLINE.songs && window.__SL_INLINE.songs.length) {
-    for (const s of window.__SL_INLINE.songs) songs.push(mapSong(s, (u) => u || null));
-    library.songs = songs; library.source = 'inline';
-    return songs;
-  }
-  try {
-    const j = await fetchJSON('data.songlist');
-    for (const s of j.songs || []) songs.push(mapSong(s, A));
-    library.source = 'assets';
-  } catch (e) {
-    console.warn('[library] songlist 不可用，仅内置教学曲：', e.message);
-    library.source = 'demo';
-  }
-  library.songs = songs;
-  return songs;
+  library.songs = (window.__SL_INLINE?.songs || []).map(s => mapSong(s, p => p || null));
+  return library.songs;
 }
 
-/** songlist 条目 → Song；url() 负责把路径换成可加载地址（完整版加 assets/ 前缀，单文件版原样 data URL）*/
 function mapSong(s, url) {
   return {
     id: s.id,
@@ -2132,8 +2020,7 @@ async function loadAudio(song) {
   if (pendingAudio.has(song)) return pendingAudio.get(song);
   const pending = (async () => {
     let buffer;
-    if (song.builtin) buffer = await renderDemoTrack(DEMO_BPM, DEMO_BARS);
-    else if (song.local) buffer = await decodeArrayBuffer(await (await localMedia(song.id)).audio.arrayBuffer());
+    if (song.local) buffer = await decodeArrayBuffer(await (await localMedia(song.id)).audio.arrayBuffer());
     else if (song.audioUrl) buffer = await decodeUrl(song.audioUrl);
     audioCache.set(song, buffer);
     while (audioCache.size > 2) audioCache.delete(audioCache.keys().next().value);
@@ -2206,7 +2093,7 @@ function attachLocalSongs(records) {
     ...song, imported: true, local: true, localVersion: performance.now(), preview: [0, 12000],
     jacketUrl: cover ? URL.createObjectURL(cover) : null,
   }));
-  library.songs = [library.songs[0], ...songs, ...library.songs.slice(1).filter(s => !replaced.has(s.id))];
+  library.songs = [...songs, ...library.songs.filter(s => !replaced.has(s.id))];
   return songs;
 }
 
@@ -2439,7 +2326,9 @@ let raf = 0, onKey = null, root;
 async function enter() {
   root = $('#title');
   $('.bg', root).style.backgroundImage = cssUrl('bg.title');
-  $('.assetstat', root).textContent = `${library.songs.length - 1} 首曲目 · 含教学模式`;
+  const available = library.songs.length;
+  $('.assetstat', root).textContent = available ? `${available} 首曲目` : '导入本地曲包开始游玩';
+  if (!available) $('[data-act="start"]', root).textContent = '打开曲库';
   const fx = $('canvas.fx', root), dg = $('.diagram canvas', root);
   const start = performance.now();
   const loop = (now) => {
@@ -2457,7 +2346,6 @@ async function enter() {
     e.stopPropagation();
     playSfx('sfx.click', 0.7);
     if (b.dataset.act === 'start') go('select');
-    if (b.dataset.act === 'tutorial') go('select', { focus: '__demo__' });
     if (b.dataset.act === 'settings') openSettings();
   };
   onKey = async (e) => {
@@ -2637,7 +2525,7 @@ async function jacketUrl(song) {
 
 const ratingText = (d) => (d ? `${d.rating}${d.plus ? '+' : ''}` : '-');
 function pickDiff(song, want) {
-  const ds = song.difficulties;
+  const ds = song?.difficulties ?? [];
   return ds.find((d) => d.rc === want) || ds.reduce((best, d) => (!best || Math.abs(d.rc - want) < Math.abs(best.rc - want) ? d : best), null);
 }
 
@@ -2651,7 +2539,7 @@ async function enter(params = {}) {
   if (params.focus) idx = Math.max(0, library.songs.findIndex((s) => s.id === params.focus));
   if (params.songId) idx = Math.max(0, library.songs.findIndex((s) => s.id === params.songId));
   if (params.rc !== undefined) rc = params.rc;
-  else if (!params.songId && library.songs.length > 1 && !params.focus && idx === 0) idx = 1; // 有素材包时默认落在第一首正式曲
+  idx = Math.max(0, Math.min(idx, library.songs.length - 1));
   renderList();
   await select(idx, false);
 
@@ -2687,7 +2575,7 @@ async function enter(params = {}) {
       if (!added.length) { toast('未识别到曲包：每首需要音频和 AFF 谱面'); return; }
       toast(`已导入 ${added.length} 首 · ${saved ? '已保存在当前浏览器' : '仅本次页面可用'}`);
       for (const song of added) jacketCache.delete(song.id);
-      if (root.classList.contains('active')) { renderList(); select(1); }
+      if (root.classList.contains('active')) { renderList(); select(0); }
     } catch (err) { toast('导入失败：' + err.message); }
     finally { button.disabled = false; }
   };
@@ -2695,6 +2583,8 @@ async function enter(params = {}) {
 
   onKey = (e) => {
     if ($('#settings').classList.contains('show')) return;
+    if (!library.songs.length && e.code !== 'Escape') return;
+    if (e.code === 'Enter' && e.target?.closest?.('button,input')) return;
     if (e.code === 'ArrowDown') { e.preventDefault(); select(Math.min(library.songs.length - 1, idx + 1)); }
     else if (e.code === 'ArrowUp') { e.preventDefault(); select(Math.max(0, idx - 1)); }
     else if (e.code === 'ArrowRight' || e.code === 'ArrowLeft') {
@@ -2733,6 +2623,7 @@ function setPlayMode(m) {
 }
 
 function renderList() {
+  root.classList.toggle('library-empty', !library.songs.length);
   const list = $('.list', root);
   list.innerHTML = '';
   library.songs.forEach((s, i) => {
@@ -2745,7 +2636,7 @@ function renderList() {
       <div class="corner">${d ? d.rating : '-'}${d && d.plus ? '<small>+</small>' : ''}</div>
       <div class="thumb"></div>
       <div class="meta"><div class="t"></div><div class="a"></div></div>
-      ${s.builtin ? '<div class="tag">TUTORIAL</div>' : s.imported ? '<div class="tag">LOCAL</div>' : ''}`;
+      ${s.imported ? '<div class="tag">LOCAL</div>' : ''}`;
     $('.t', el).textContent = s.title; $('.a', el).textContent = s.artist;
     list.appendChild(el);
     jacketUrl(s).then((u) => { $('.thumb', el).style.backgroundImage = `url("${u}")`; });
@@ -2781,6 +2672,7 @@ async function select(i, sound = true) {
 }
 
 async function renderDetail(song) {
+  if (!song) return;
   const d = pickDiff(song, rc);
   const jk = $('.jacketwrap .jk', root);
   jk.style.animation = 'none'; void jk.offsetWidth; jk.style.animation = '';
